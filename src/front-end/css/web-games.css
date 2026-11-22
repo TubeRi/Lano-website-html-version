@@ -11,7 +11,7 @@
 
 .games-page__intro {
   margin: 16px 0 32px;
-  color: var(--muted);
+  color: #a9adb5;
 }
 
 .game-picker {
@@ -41,7 +41,7 @@
     0 calc(100% - var(--corner-cut))
   );
   background: #0b1018;
-  color: var(--text);
+  color: #ffffff;
   cursor: pointer;
   font: inherit;
 }
@@ -173,8 +173,12 @@
 
 .snake-game__board {
   display: block;
-  width: min(76vw, 52dvh, 520px);
+  width: 100%;
   height: auto;
+  aspect-ratio: 1;
+  border: 0;
+  background: #a5d348;
+  touch-action: none;
 }
 
 .arcade-game__actions,
@@ -223,25 +227,57 @@
   aspect-ratio: 1 / 2;
 }
 
-.game-board--pacman {
-  --piece: #3876ff;
-  background-color: #070916;
-  background-image: radial-gradient(circle, #f4dfab 7%, transparent 9%);
-  background-size: 10% 10%;
+.pacman-game__board {
+  display: block;
+  width: min(76vw, 52dvh, 456px);
+  height: auto;
+  background: #050711;
+  touch-action: none;
 }
-
-.game-board--pacman .game-board__shape { border-radius: 15%; }
-
-.game-board--pacman .game-board__pacman {
-  border-radius: 50%;
-  background: conic-gradient(#ffd950 55deg, #070916 55deg 125deg, #ffd950 125deg);
+.pacman-scoreboard {
+  display: flex;
+  gap: 32px;
 }
-
-.game-board--pacman .game-board__ghost {
-  border-radius: 50% 50% 10% 10%;
-  background:
-    radial-gradient(circle at 34% 40%, #fff 9%, transparent 11%),
-    radial-gradient(circle at 66% 40%, #fff 9%, transparent 11%),
-    #ff647d;
+#pacman-instructions {
+  max-width: 560px;
+  font-size: 14px;
 }
+#pacman-start {
+  background: #ffd950;
+  color: #090e17;
+}
+#pacman-start:hover { background: #ffe78f; }
+#pacman-pause:disabled { opacity: 0.45; cursor: default; }
 
+#game-snake {
+  width: min(560px, calc(100% - 24px));
+  height: auto;
+  max-height: calc(100dvh - 24px);
+  padding: 20px;
+}
+.snake-stage { min-width: 0; }
+.snake-frame {
+  width: min(400px, 76vw, 48dvh);
+  max-width: 100%;
+  overflow: hidden;
+  padding: 0 14px 14px;
+  border-radius: 18px;
+  background: #578833;
+}
+.snake-scoreboard {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-inline: -14px;
+  padding: 14px;
+  background: #476f2d;
+  color: #fff;
+  font-size: 15px;
+}
+.snake-scoreboard strong { margin-left: 6px; }
+#snake-start { background: #65e59b; color: #090e17; }
+#game-snake button:disabled { opacity: .45; cursor: default; }
+#game-snake [hidden] { display: none !important; }
+.snake-result p { margin: 8px 0 16px; }
+#snake-save-status { color: #a9adb5; font-size: 14px; }

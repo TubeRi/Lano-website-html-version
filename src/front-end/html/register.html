@@ -1,31 +1,438 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Register</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dosis:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/desktop/register.css">
-<link rel="stylesheet" href="../css/Mobile/register.css" media="(max-width: 760px)">
-<link rel="stylesheet" href="../css/navigation-mobile.css" media="(max-width: 760px)">
-</head>
-<body>
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="index.html" aria-label="MIDI home"><img src="../assets/images/MIDI-logo.png" alt="MIDI"></a>
-    <nav aria-label="Main"><ul>
-      <li><a href="index.html#about">About</a></li>
-      <li><a href="gallery.html">Gallery</a></li>
-      <li><a class="is-active" href="register.html">Register</a></li>
-      <li><a href="details.html">Details</a></li>
-      <li><a href="games.html">Web Games</a></li>
-    </ul></nav>
-    <div class="language-switcher" aria-label="Language"><a class="is-active" href="register.html" lang="en">EN</a><a href="register.html" lang="lt">LT</a></div>
-  </div>
-</header>
-<main class="page-main"><section class="page-hero"><div class="wrap register-grid"><div><h1>Register</h1></div></div></section></main>
-<footer><div class="wrap">&copy; 2026 MIDI Esports · Vilnius University</div></footer>
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      Register | MIDI
+    </title>
+    <meta name="description" content="Gaming event for anyone interested — featuring esports tournaments and an unforgettable LAN party experience in the heart of Vilnius.">
+    <link rel="stylesheet" href="../css/site.css">
+      <script src="../JS/api.js" defer></script>
+    <script src="../JS/auth-nav.js" defer></script>
+  </head>
+  <body class="app-shell">
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <header class="site-nav">
+      <a class="site-brand" href="index.html" aria-label="MIDI">
+        <img src="../assets/images/figma/logo-a.png" alt="MIDI" >
+      </a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li>
+            <a href="index.html">
+              About
+            </a>
+          </li>
+          <li>
+            <a href="gallery.html">
+              Gallery
+            </a>
+          </li>
+          <li>
+            <a href="games.html">
+              Games
+            </a>
+          </li>
+          <li>
+            <a href="register.html" class="is-active" aria-current="page">
+              Register
+            </a>
+          </li>
+          <li>
+            <a href="details.html">
+              Details
+            </a>
+          </li>
+          <li data-auth="guest"><a href="account.html?mode=login">Log in</a></li>
+        </ul>
+      </nav>
+      <div class="nav-user-actions" data-auth="user" hidden role="group" aria-label="Account actions">
+        <a class="nav-account" href="account.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="7" r="4"></circle>
+            <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
+          </svg>
+          <span>Account</span>
+        </a>
+        <button class="nav-signout" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 4H4v16h5M13 7l5 5-5 5M8 12h12"></path>
+          </svg>
+          <span>Sign out</span>
+        </button>
+        <span class="nav-auth-status" role="status" hidden></span>
+      </div>
+      <div class="language-switcher" aria-label="Language">
+        <a href="register.html" lang="en" aria-current="true">
+          EN
+        </a>
+        <a href="register-lt.html" lang="lt">
+          LT
+        </a>
+      </div>
+    </header>
+    <main id="main">
+      <section class="register-page">
+        <div class="register-wrap">
+          <div class="register-grid">
+            <div class="register-section-label register-section-label--main">
+              <span>
+                01 / MIDI LAN PARTY
+              </span>
+              <h1>
+                Main Tournaments
+              </h1>
+              <p>
+                The headline team competitions at the heart of MIDI LAN Party.
+              </p>
+            </div>
+            <a class="register-card register-card--main" href="registration.html?game=cs2&amp;lang=en" style="--register-card-bg:linear-gradient(145deg, #211304, #0e1015 72%)" aria-label="Register interest: Counter-Strike 2">
+              <span class="register-card-art" aria-hidden="true">
+                <img class="register-card-image register-card-image--cover" src="../assets/images/figma/game-cs2.png" alt="" loading="lazy">
+                <span class="register-card-shade">
+                </span>
+                <span class="register-card-index">
+                  01
+                </span>
+              </span>
+              <span class="register-card-content">
+                <span class="register-card-short">
+                  CS2
+                </span>
+                <strong>
+                  Counter-Strike 2
+                </strong>
+                <span class="register-card-description">
+                  Tactical precision, decisive rounds and team play at the highest level.
+                </span>
+                <span class="register-card-cta">
+                  Register interest
+                  <span aria-hidden="true">
+                    &#8594;
+                  </span>
+                </span>
+              </span>
+            </a>
+            <a class="register-card register-card--main" href="registration.html?game=lol&amp;lang=en" style="--register-card-bg:radial-gradient(circle at 50% 30%, #123644, #070b12 70%)" aria-label="Register interest: League of Legends">
+              <span class="register-card-art" aria-hidden="true">
+                <img class="register-card-image register-card-image--contain register-card-image--lol" src="../assets/images/figma/game-val.png" alt="" loading="lazy">
+                <span class="register-card-shade">
+                </span>
+                <span class="register-card-index">
+                  02
+                </span>
+              </span>
+              <span class="register-card-content">
+                <span class="register-card-short">
+                  LoL
+                </span>
+                <strong>
+                  League of Legends
+                </strong>
+                <span class="register-card-description">
+                  Build your five-player squad and compete for control of the Rift.
+                </span>
+                <span class="register-card-cta">
+                  Register interest
+                  <span aria-hidden="true">
+                    &#8594;
+                  </span>
+                </span>
+              </span>
+            </a>
+            <a class="register-card register-card--main" href="registration.html?game=valorant&amp;lang=en" style="--register-card-bg:linear-gradient(145deg, #211015, #0d131c 74%)" aria-label="Register interest: VALORANT">
+              <span class="register-card-art" aria-hidden="true">
+                <img class="register-card-image register-card-image--cover" src="../assets/images/figma/game-lol.png" alt="" loading="lazy">
+                <span class="register-card-shade">
+                </span>
+                <span class="register-card-index">
+                  03
+                </span>
+              </span>
+              <span class="register-card-content">
+                <span class="register-card-short">
+                  VAL
+                </span>
+                <strong>
+                  VALORANT
+                </strong>
+                <span class="register-card-description">
+                  Combine sharp aim and agent abilities in a high-stakes team showdown.
+                </span>
+                <span class="register-card-cta">
+                  Register interest
+                  <span aria-hidden="true">
+                    &#8594;
+                  </span>
+                </span>
+              </span>
+            </a>
+            <a class="register-card register-card--main" href="registration.html?game=tft&amp;lang=en" style="--register-card-bg:radial-gradient(circle at 50% 34%, #3a260c, #0a0b10 68%)" aria-label="Register interest: Teamfight Tactics">
+              <span class="register-card-art" aria-hidden="true">
+                <img class="register-card-image register-card-image--contain register-card-image--tft" src="../assets/images/figma/game-fifa.png" alt="" loading="lazy">
+                <span class="register-card-shade">
+                </span>
+                <span class="register-card-index">
+                  04
+                </span>
+              </span>
+              <span class="register-card-content">
+                <span class="register-card-short">
+                  TFT
+                </span>
+                <strong>
+                  Teamfight Tactics
+                </strong>
+                <span class="register-card-description">
+                  Outthink the lobby, build your board and fight for first place.
+                </span>
+                <span class="register-card-cta">
+                  Register interest
+                  <span aria-hidden="true">
+                    &#8594;
+                  </span>
+                </span>
+              </span>
+            </a>
+            <div class="register-section-label">
+              <span>
+                02 / MIDI LAN PARTY
+              </span>
+              <h2>
+                Side Tournaments
+              </h2>
+              <p>
+                More ways to compete, from fighters and sports to grand strategy.
+              </p>
+            </div>
+            <a class="register-card register-card--side" href="registration.html?game=tekken&amp;lang=en" style="--register-card-bg:linear-gradient(145deg, #291004, #0d0b0d 72%)" aria-label="Register interest: Tekken">
+              <span class="register-card-art" aria-hidden="true">
+                <span class="register-card-fallback">
+                  TKN
+                </span>
+                <span class="register-card-shade">
+                </span>
+                <span class="register-card-index">
+                  05
+                </span>
+              </span>
+              <span class="register-card-content">
+                <span class="register-card-short">
+                  TKN
+                </span>
+                <strong>
+                  Tekken
+                </strong>
+                <span class="register-card-description">
+                  Face your opponent in fast, technical one-on-one battles.
+                </span>
+                <span class="register-card-cta">
+                  Register interest
+                  <span aria-hidden="true">
+                    &#8594;
+                  </span>
+                </span>
+              </span>
+            </a>
+            <a class="register-card register-card--side" href="registration.html?game=fifa&amp;lang=en" style="--register-card-bg:radial-gradient(circle at 50% 35%, #082d20, #080c10 70%)" aria-label="Register interest: FIFA">
+              <span class="register-card-art" aria-hidden="true">
+                <img class="register-card-image register-card-image--contain register-card-image--side" src="../assets/images/figma/game-nba.png" alt="" loading="lazy">
+                <span class="register-card-shade">
+                </span>
+                <span class="register-card-index">
+                  06
+                </span>
+              </span>
+              <span class="register-card-content">
+                <span class="register-card-short">
+                  FIFA
+                </span>
+                <strong>
+                  FIFA
+                </strong>
+                <span class="register-card-description">
+                  Take control of the pitch and compete for the final whistle.
+                </span>
+                <span class="register-card-cta">
+                  Register interest
+                  <span aria-hidden="true">
+                    &#8594;
+                  </span>
+                </span>
+              </span>
+            </a>
+            <a class="register-card register-card--side" href="registration.html?game=hearts-of-iron&amp;lang=en" style="--register-card-bg:linear-gradient(145deg, #18241d, #090d0c 72%)" aria-label="Register interest: Hearts of Iron IV">
+              <span class="register-card-art" aria-hidden="true">
+                <span class="register-card-fallback">
+                  HOI IV
+                </span>
+                <span class="register-card-shade">
+                </span>
+                <span class="register-card-index">
+                  07
+                </span>
+              </span>
+              <span class="register-card-content">
+                <span class="register-card-short">
+                  HOI IV
+                </span>
+                <strong>
+                  Hearts of Iron IV
+                </strong>
+                <span class="register-card-description">
+                  Command a nation, shape history and outmanoeuvre rival strategists.
+                </span>
+                <span class="register-card-cta">
+                  Register interest
+                  <span aria-hidden="true">
+                    &#8594;
+                  </span>
+                </span>
+              </span>
+            </a>
+            <a class="register-card register-card--side" href="registration.html?game=nba-2k&amp;lang=en" style="--register-card-bg:radial-gradient(circle at 50% 35%, #2b1013, #0d0a0c 70%)" aria-label="Register interest: NBA 2K">
+              <span class="register-card-art" aria-hidden="true">
+                <img class="register-card-image register-card-image--contain register-card-image--side" src="../assets/images/figma/game-tft.png" alt="" loading="lazy">
+                <span class="register-card-shade">
+                </span>
+                <span class="register-card-index">
+                  08
+                </span>
+              </span>
+              <span class="register-card-content">
+                <span class="register-card-short">
+                  NBA
+                </span>
+                <strong>
+                  NBA 2K
+                </strong>
+                <span class="register-card-description">
+                  Bring your best lineup to the court and compete possession by possession.
+                </span>
+                <span class="register-card-cta">
+                  Register interest
+                  <span aria-hidden="true">
+                    &#8594;
+                  </span>
+                </span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer-inner wrap">
+        <span class="site-footer-copyright">
+          © 2026 MIDI. All rights reserved.
+        </span>
+        <div class="site-footer-policies" aria-label="Legal information">
+          <span>
+            Cookies policy
+          </span>
+          <span>
+            Privacy policy
+          </span>
+        </div>
+        <div class="site-footer-social">
+          <span class="site-footer-social-label">
+            Social
+          </span>
+          <span class="site-footer-divider" aria-hidden="true">
+          </span>
+          <div class="site-footer-icons">
+            <a href="https://www.instagram.com/midi.lt/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+              </svg>
+              <span class="social-preview" aria-hidden="true">
+                <span class="social-preview-header">
+                  <span>
+                    <strong>
+                      Instagram
+                    </strong>
+                    <small>
+                      @midi.lt
+                    </small>
+                  </span>
+                  <span class="social-preview-arrow">
+                    ↗
+                  </span>
+                </span>
+                <img src="../assets/images/figma/social-instagram-preview.png" alt="" loading="lazy">
+              </span>
+            </a>
+            <a href="https://www.facebook.com/midi.lt" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+              <span class="social-preview" aria-hidden="true">
+                <span class="social-preview-header">
+                  <span>
+                    <strong>
+                      Facebook
+                    </strong>
+                    <small>
+                      MIDI
+                    </small>
+                  </span>
+                  <span class="social-preview-arrow">
+                    ↗
+                  </span>
+                </span>
+                <img src="../assets/images/figma/social-facebook-preview.png" alt="" loading="lazy">
+              </span>
+            </a>
+            <a href="https://x.com/MIDI_LAN" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+              <span class="social-preview" aria-hidden="true">
+                <span class="social-preview-header">
+                  <span>
+                    <strong>
+                      X / Twitter
+                    </strong>
+                    <small>
+                      @MIDI_LAN
+                    </small>
+                  </span>
+                  <span class="social-preview-arrow">
+                    ↗
+                  </span>
+                </span>
+                <img src="../assets/images/figma/social-x-preview.png" alt="" loading="lazy">
+              </span>
+            </a>
+            <a href="https://www.tiktok.com/@midi.lt" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M14 3v10.2a4.6 4.6 0 1 1-4-4.56v2.95a1.75 1.75 0 1 0 1.15 1.64V3h2.85Zm0 0c.37 2.16 1.65 3.46 4 3.75v2.9c-1.67-.08-3.03-.58-4-1.48V3Z"/>
+              </svg>
+              <span class="social-preview" aria-hidden="true">
+                <span class="social-preview-header">
+                  <span>
+                    <strong>
+                      TikTok
+                    </strong>
+                    <small>
+                      @midi.lt
+                    </small>
+                  </span>
+                  <span class="social-preview-arrow">
+                    ↗
+                  </span>
+                </span>
+                <img src="../assets/images/figma/social-tiktok-preview.png" alt="" loading="lazy">
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>

@@ -7,26 +7,75 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/desktop/details.css">
+<link rel="stylesheet" href="../css/site.css">
 <link rel="stylesheet" href="../css/navigation-mobile.css" media="(max-width: 760px)">
 <link rel="stylesheet" href="../css/web-games.css">
 <script src="../JS/snake.js" defer></script>
 <script src="../JS/tetris.js" defer></script>
-</head>
-<body>
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="index.html" aria-label="MIDI home"><img src="../assets/images/MIDI-logo.png" alt="MIDI"></a>
-    <nav aria-label="Main"><ul>
-      <li><a href="index.html#about">About</a></li>
-      <li><a href="gallery.html">Gallery</a></li>
-      <li><a href="register.html">Register</a></li>
-      <li><a href="details.html">Details</a></li>
-      <li><a class="is-active" href="games.html" aria-current="page">Web Games</a></li>
-    </ul></nav>
-    <div class="language-switcher" aria-label="Language"><a class="is-active" href="games.html" lang="en">EN</a><a href="games.html" lang="lt">LT</a></div>
-  </div>
-</header>
+<script src="../JS/pacman.js" defer></script>
+    <script src="../JS/api.js" defer></script>
+    <script src="../JS/auth-nav.js" defer></script>
+  </head>
+<body class="app-shell">
+<header class="site-nav">
+      <a class="site-brand" href="index.html" aria-label="MIDI">
+        <img src="../assets/images/figma/logo-a.png" alt="MIDI" >
+      </a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li>
+            <a href="index.html">
+              About
+            </a>
+          </li>
+          <li>
+            <a href="gallery.html">
+              Gallery
+            </a>
+          </li>
+          <li>
+            <a href="games.html" class="is-active" aria-current="page">
+              Games
+            </a>
+          </li>
+          <li>
+            <a href="register.html">
+              Register
+            </a>
+          </li>
+          <li>
+            <a href="details.html">
+              Details
+            </a>
+          </li>
+          <li data-auth="guest"><a href="account.html?mode=login">Log in</a></li>
+        </ul>
+      </nav>
+      <div class="nav-user-actions" data-auth="user" hidden role="group" aria-label="Account actions">
+        <a class="nav-account" href="account.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="7" r="4"></circle>
+            <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
+          </svg>
+          <span>Account</span>
+        </a>
+        <button class="nav-signout" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 4H4v16h5M13 7l5 5-5 5M8 12h12"></path>
+          </svg>
+          <span>Sign out</span>
+        </button>
+        <span class="nav-auth-status" role="status" hidden></span>
+      </div>
+      <div class="language-switcher" aria-label="Language">
+        <a href="games.html" lang="en" aria-current="true">
+          EN
+        </a>
+        <a href="games.html" lang="lt">
+          LT
+        </a>
+      </div>
+    </header>
 <main class="page-main games-page">
   <div class="wrap">
     <h1>Games</h1>
@@ -54,32 +103,41 @@
   </div>
 </main>
 <footer><div class="wrap">&copy; 2026 MIDI Esports · Vilnius University</div></footer>
-<section class="web-game" id="game-snake" popover aria-labelledby="game-snake-title">
+<section class="web-game snake-panel" id="game-snake" popover aria-labelledby="game-snake-title">
   <header class="web-game__header">
     <h2 id="game-snake-title">Snake</h2>
-    <button class="web-game__close" type="button" popovertarget="game-snake" popovertargetaction="hide">Close</button>
+    <button class="web-game__close" type="button" popovertarget="game-snake" popovertargetaction="hide">Back to menu</button>
   </header>
-  <div class="web-game__stage arcade-game">
-    <p>Score <strong id="snake-score">0</strong></p>
-    <canvas class="game-board snake-game__board" id="snake-board" width="400" height="400" aria-label="Snake game board">
-      Snake requires canvas support.
-    </canvas>
-    <p id="snake-status" role="status">Press Start or use the arrow keys.</p>
+  <div class="web-game__stage arcade-game snake-stage">
+    <div class="snake-frame">
+      <div class="snake-scoreboard">
+        <span>Score <strong id="snake-score">0</strong></span>
+        <span id="snake-best-wrap" hidden>Personal best <strong id="snake-best">0</strong></span>
+      </div>
+      <canvas class="game-board snake-game__board" id="snake-board" width="400" height="400" tabindex="0" aria-label="Snake game board" aria-describedby="snake-status">
+        Snake requires canvas support.
+      </canvas>
+    </div>
+    <p id="snake-status" role="status">Press Start when you are ready.</p>
     <div class="arcade-game__actions">
       <button class="web-game__close" id="snake-start" type="button" autofocus>Start</button>
+      <button class="web-game__close" id="snake-pause" type="button" disabled>Pause</button>
       <div class="arcade-game__controls" role="group" aria-label="Direction controls">
-        <button class="web-game__close" type="button" data-direction="left" aria-label="Move left">←</button>
-        <button class="web-game__close" type="button" data-direction="up" aria-label="Move up">↑</button>
-        <button class="web-game__close" type="button" data-direction="down" aria-label="Move down">↓</button>
-        <button class="web-game__close" type="button" data-direction="right" aria-label="Move right">→</button>
+        <button class="web-game__close" type="button" data-direction="left" aria-label="Move left">&#8592;</button>
+        <button class="web-game__close" type="button" data-direction="up" aria-label="Move up">&#8593;</button>
+        <button class="web-game__close" type="button" data-direction="down" aria-label="Move down">&#8595;</button>
+        <button class="web-game__close" type="button" data-direction="right" aria-label="Move right">&#8594;</button>
       </div>
     </div>
   </div>
   <dialog class="snake-result" id="snake-result" aria-labelledby="snake-result-title">
     <h3 id="snake-result-title">Game Over</h3>
+    <p>Score <strong id="snake-result-score">0</strong></p>
+    <p id="snake-result-best-wrap" hidden>Personal best <strong id="snake-result-best">0</strong></p>
+    <p id="snake-save-status" role="status"></p>
     <div class="arcade-game__actions">
-      <button class="web-game__close" id="snake-retry" type="button" autofocus>Try Again</button>
-      <button class="web-game__close" id="snake-exit" type="button">Close</button>
+      <button class="web-game__close" id="snake-retry" type="button" autofocus>Play again</button>
+      <button class="web-game__close" id="snake-exit" type="button">Back to menu</button>
     </div>
   </dialog>
 </section>
@@ -112,22 +170,25 @@
 <section class="web-game" id="game-pacman" popover aria-labelledby="game-pacman-title">
   <header class="web-game__header">
     <h2 id="game-pacman-title">Pac-Man</h2>
-    <button class="web-game__close" type="button" popovertarget="game-pacman" popovertargetaction="hide" autofocus>Close</button>
+    <button class="web-game__close" type="button" popovertarget="game-pacman" popovertargetaction="hide">Close</button>
   </header>
-  <div class="web-game__stage">
-    <div class="game-board game-board--pacman" aria-hidden="true">
-      <span class="game-board__shape" style="--x: 1; --y: 1; --w: 3"></span>
-      <span class="game-board__shape" style="--x: 6; --y: 1; --w: 3"></span>
-      <span class="game-board__shape" style="--x: 1; --y: 3; --h: 4"></span>
-      <span class="game-board__shape" style="--x: 3; --y: 3; --w: 4"></span>
-      <span class="game-board__shape" style="--x: 8; --y: 3; --h: 4"></span>
-      <span class="game-board__shape" style="--x: 3; --y: 6; --w: 4"></span>
-      <span class="game-board__shape" style="--x: 1; --y: 8; --w: 3"></span>
-      <span class="game-board__shape" style="--x: 6; --y: 8; --w: 3"></span>
-      <span class="game-board__shape game-board__pacman" style="--x: 2; --y: 4"></span>
-      <span class="game-board__shape game-board__ghost" style="--x: 7; --y: 5"></span>
+  <div class="web-game__stage arcade-game">
+    <p class="pacman-scoreboard">Score <strong id="pacman-score">0</strong></p>
+    <canvas class="game-board pacman-game__board" id="pacman-board" width="456" height="456" tabindex="0" aria-label="Pac-Man maze. Use arrow keys or W A S D to move." aria-describedby="pacman-instructions">
+      Pac-Man requires canvas support.
+    </canvas>
+    <p id="pacman-status" role="status" aria-live="polite">Press Start to play.</p>
+    <p id="pacman-instructions">Arrow keys or WASD to move. Eat all dots to win. Power pellets let you eat ghosts.</p>
+    <div class="arcade-game__actions">
+      <button class="web-game__close" id="pacman-start" type="button" autofocus>Start</button>
+      <button class="web-game__close" id="pacman-pause" type="button" disabled>Pause</button>
+      <div class="arcade-game__controls" role="group" aria-label="Pac-Man direction controls">
+        <button class="web-game__close" type="button" data-pacman-direction="left" aria-label="Move left">&#8592;</button>
+        <button class="web-game__close" type="button" data-pacman-direction="up" aria-label="Move up">&#8593;</button>
+        <button class="web-game__close" type="button" data-pacman-direction="down" aria-label="Move down">&#8595;</button>
+        <button class="web-game__close" type="button" data-pacman-direction="right" aria-label="Move right">&#8594;</button>
+      </div>
     </div>
-    <p>Game preview</p>
   </div>
 </section>
 </body>

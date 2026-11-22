@@ -1,168 +1,481 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MIDI LAN Party</title>
-<meta name="description" content="MIDI LAN Party - gaming event for anyone interested featuring esports tournaments and an unforgettable LAN party experience in the heart of Vilnius.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dosis:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="../css/desktop/index.css">
-<link rel="stylesheet" href="../css/Mobile/index.css" media="(max-width: 760px)">
-<link rel="stylesheet" href="../css/navigation-mobile.css" media="(max-width: 760px)">
-</head>
-
-<body>
-  
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="index.html" aria-label="MIDI home">
-      <img src="../assets/images/MIDI-logo.png" alt="MIDI">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      MIDI LAN Party | MIDI
+    </title>
+    <meta name="description" content="Gaming event for anyone interested — featuring esports tournaments and an unforgettable LAN party experience in the heart of Vilnius.">
+    <link rel="stylesheet" href="../css/site.css">
+      <script src="../JS/api.js" defer></script>
+    <script src="../JS/auth-nav.js" defer></script>
+  </head>
+  <body class="app-shell app-shell--home">
+    <a class="skip-link" href="#main">
+      Skip to content
     </a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a class="is-active" href="index.html#about">About</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
-        <li><a href="register.html">Register</a></li>
-        <li><a href="details.html">Details</a></li>
-        <li><a href="games.html">Web Games</a></li>
-      </ul>
-    </nav>
-    <div class="language-switcher" aria-label="Language">
-      <a class="is-active" href="index.html" lang="en">EN</a>
-      <a href="index.html" lang="lt">LT</a>
-    </div>
-  </div>
-</header>
-
-<main id="top">
-  <section class="hero">
-    <div class="screens" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="wrap">
-      <h1><span>MIDI</span><span>LAN</span><span>Party</span></h1>
-      <p class="lede">MIDI LAN Party - gaming event for anyone interested featuring esports tournaments and an unforgettable LAN party experience in the heart of Vilnius.</p>
-      <div class="actions">
-        <a class="btn btn--solid" href="register.html">Register</a>
-        <a class="btn btn--line" href="#contact">.....</a>
+    <header class="site-nav">
+      <a class="site-brand" href="index.html" aria-label="MIDI">
+        <img src="../assets/images/figma/logo-a.png" alt="MIDI" >
+      </a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li>
+            <a href="index.html" class="is-active" aria-current="page">
+              About
+            </a>
+          </li>
+          <li>
+            <a href="gallery.html">
+              Gallery
+            </a>
+          </li>
+          <li>
+            <a href="games.html">
+              Games
+            </a>
+          </li>
+          <li>
+            <a href="register.html">
+              Register
+            </a>
+          </li>
+          <li>
+            <a href="details.html">
+              Details
+            </a>
+          </li>
+          <li data-auth="guest"><a href="account.html?mode=login">Log in</a></li>
+        </ul>
+      </nav>
+      <div class="nav-user-actions" data-auth="user" hidden role="group" aria-label="Account actions">
+        <a class="nav-account" href="account.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="7" r="4"></circle>
+            <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
+          </svg>
+          <span>Account</span>
+        </a>
+        <button class="nav-signout" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 4H4v16h5M13 7l5 5-5 5M8 12h12"></path>
+          </svg>
+          <span>Sign out</span>
+        </button>
+        <span class="nav-auth-status" role="status" hidden></span>
       </div>
-    </div>
-  </section>
-<!-- Tournaments sliding section-->
-  <section id="about" class="tournaments" aria-labelledby="tournaments-title">
-    <div class="wrap tournaments__header">
-      <p class="eyebrow">Tournaments</p>
-      <h2 id="tournaments-title">Featured Tournaments</h2>
-    </div>
-    <div class="tournaments__viewport">
-      <div class="tournaments__track">
-        <article class="game-card game-card--gold">
-          <div class="game-card__art">
-            <span class="game-card__tag">Main</span>
-            <img src="../assets/images/game_logos/game-lol.png" alt="League of Legends logo">
-          </div>
-          <div class="game-card__details">
-            <time datetime="2026-04-10">Apr 10, 2026</time>
-            <h3>League of Legends</h3>
-            <span class="game-card__arrow" aria-hidden="true">›</span>
-          </div>
-        </article>
-        <article class="game-card game-card--orange">
-          <div class="game-card__art">
-            <span class="game-card__tag">Main</span>
-            <img src="../assets/images/game_logos/game-cs2.png" alt="Counter-Strike 2 logo">
-          </div>
-          <div class="game-card__details">
-            <time datetime="2026-04-10">Apr 10, 2026</time>
-            <h3>Counter-Strike 2</h3>
-            <span class="game-card__arrow" aria-hidden="true">›</span>
-          </div>
-        </article>
-        <article class="game-card game-card--olive">
-          <div class="game-card__art">
-            <span class="game-card__tag">Main</span>
-            <img src="../assets/images/game_logos/game-tft.png" alt="Teamfight Tactics logo">
-          </div>
-          <div class="game-card__details">
-            <time datetime="2026-04-11">Apr 11, 2026</time>
-            <h3>Teamfight Tactics</h3>
-            <span class="game-card__arrow" aria-hidden="true">›</span>
-          </div>
-        </article>
-        <article class="game-card game-card--crimson">
-          <div class="game-card__art">
-            <span class="game-card__tag">Side</span>
-            <img src="../assets/images/game_logos/game-nba.png" alt="NBA 2K logo">
-          </div>
-          <div class="game-card__details">
-            <time datetime="2026-04-10">Apr 10, 2026</time>
-            <h3>NBA 2K</h3>
-            <span class="game-card__arrow" aria-hidden="true">›</span>
-          </div>
-        </article>
-        <article class="game-card game-card--green">
-          <div class="game-card__art">
-            <span class="game-card__tag">Side</span>
-            <img src="../assets/images/game_logos/game-fifa.png" alt="FIFA logo">
-          </div>
-          <div class="game-card__details">
-            <time datetime="2026-04-10">Apr 10, 2026</time>
-            <h3>FIFA</h3>
-            <span class="game-card__arrow" aria-hidden="true">›</span>
-          </div>
-        </article>
-        <article class="game-card game-card--green">
-          <div class="game-card__art">
-            <span class="game-card__tag">Side</span>
-            <img src="../assets/images/game_logos/game-valorant.png" alt="Valorant logo">
-          </div>
-          <div class="game-card__details">
-            <time datetime="2026-04-10">Apr 10, 2026</time>
-            <h3>Valorant</h3>
-            <span class="game-card__arrow" aria-hidden="true">›</span>
-          </div>
-        </article>
+      <div class="language-switcher" aria-label="Language">
+        <a href="index.html" lang="en" aria-current="true">
+          EN
+        </a>
+        <a href="index-lt.html" lang="lt">
+          LT
+        </a>
       </div>
-    </div>
-  </section>
-<!-- ----- -->
- <!-- Sponsoriai/Partneriai -->
-  <section id="partners" class="partners">
-  <div class="wrap">
-    <h2 class="section-label">Partners</h2>
-    <div class="partner-grid">
-      <article class="partner-card">
-        <div class="partner-logo"><img src="../assets/images/partners/pepsi.png" alt="Pepsi"></div>
-      </article>
-      <article class="partner-card">
-        <div class="partner-logo"><img src="../assets/images/partners/brite.png" alt="Brite"></div>
-      </article>
-      <article class="partner-card">
-        <div class="partner-logo"><img src="../assets/images/partners/gaidelis.png" alt="Gaidelis"></div>
-      </article>
-      <article class="partner-card">
-        <div class="partner-logo"><img src="../assets/images/partners/toppc.png" alt="TopFC"></div>
-      </article>
-      <article class="partner-card">
-        <div class="partner-logo"><img src="../assets/images/partners/rpc.png" alt="RPC.LT"></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-  <section id="contact" class="contact">
-    <div class="wrap">
-      <h2>Questions?</h2>
-      <p>Have a question? Get in touch with us.</p>
-      <a class="mail" href="mailto:hello@example.com">lan@midi.lt</a>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">© <span id="year">2026</span> MIDI Esports · Vilnius University</div>
-</footer>
-
-</body>
+    </header>
+    <main id="main">
+      <div class="home-page">
+        <section class="home-hero">
+          <div class="hero-photo">
+          </div>
+          <div class="hero-shade">
+          </div>
+          <div class="wrap">
+            <h1 class="home-hero-title">
+              <span>
+                MIDI
+              </span>
+              <span>
+                LAN
+              </span>
+              <span class="home-hero-title-accent">
+                Party
+              </span>
+            </h1>
+            <p class="hero-description">
+              Gaming event for anyone interested — featuring esports tournaments and an unforgettable LAN party experience in the heart of Vilnius.
+            </p>
+            <div class="hero-actions">
+              <a class="home-button home-button--solid" href="register.html">
+                Register interest
+              </a>
+              <a class="home-button home-button--line" href="details.html">
+                Event details
+              </a>
+            </div>
+          </div>
+        </section>
+        <section id="about" class="tournaments-section">
+          <div class="wrap">
+            <div class="tournaments-heading">
+              <h2 class="tournaments-title">
+                TOURNAMENTS
+              </h2>
+            </div>
+          </div>
+          <div class="tournaments-scroll" tabindex="0" aria-label="Tournaments">
+            <div class="tournaments-track">
+              <a class="tournament-card" href="register.html" aria-label="League of Legends tournament — Apr 10, 2026" style="--tournament-bg:#1c1400;--tournament-accent:#0075b5">
+                <div class="tournament-art">
+                  <img src="../assets/images/figma/game-val.png" alt="" class="tournament-image tournament-image--cover" loading="lazy">
+                  <div class="tournament-image-shade">
+                  </div>
+                  <span class="tournament-badge tournament-badge--main">
+                    Main
+                  </span>
+                  <span class="tournament-index" aria-hidden="true">
+                    01
+                  </span>
+                </div>
+                <div class="tournament-info">
+                  <span class="tournament-date">
+                    Apr 10, 2026
+                  </span>
+                  <h3 class="tournament-name">
+                    League of Legends
+                    <span class="tournament-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </h3>
+                </div>
+              </a>
+              <a class="tournament-card" href="register.html" aria-label="Counter-Strike 2 tournament — Apr 10, 2026" style="--tournament-bg:#000;--tournament-accent:#0075b5">
+                <div class="tournament-art">
+                  <img src="../assets/images/figma/game-cs2.png" alt="" class="tournament-image tournament-image--cover" loading="lazy">
+                  <div class="tournament-image-shade">
+                  </div>
+                  <span class="tournament-badge tournament-badge--main">
+                    Main
+                  </span>
+                  <span class="tournament-index" aria-hidden="true">
+                    02
+                  </span>
+                </div>
+                <div class="tournament-info">
+                  <span class="tournament-date">
+                    Apr 10, 2026
+                  </span>
+                  <h3 class="tournament-name">
+                    Counter-Strike 2
+                    <span class="tournament-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </h3>
+                </div>
+              </a>
+              <a class="tournament-card" href="register.html" aria-label="Valorant tournament — Apr 11, 2026" style="--tournament-bg:#000;--tournament-accent:#0075b5">
+                <div class="tournament-art">
+                  <img src="../assets/images/figma/game-lol.png" alt="" class="tournament-image tournament-image--cover" loading="lazy">
+                  <div class="tournament-image-shade">
+                  </div>
+                  <span class="tournament-badge tournament-badge--main">
+                    Main
+                  </span>
+                  <span class="tournament-index" aria-hidden="true">
+                    03
+                  </span>
+                </div>
+                <div class="tournament-info">
+                  <span class="tournament-date">
+                    Apr 11, 2026
+                  </span>
+                  <h3 class="tournament-name">
+                    Valorant
+                    <span class="tournament-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </h3>
+                </div>
+              </a>
+              <a class="tournament-card" href="register.html" aria-label="Teamfight Tactics tournament — Apr 11, 2026" style="--tournament-bg:#1e1800;--tournament-accent:#0075b5">
+                <div class="tournament-art">
+                  <img src="../assets/images/figma/game-fifa.png" alt="" class="tournament-image tournament-image--contained" loading="lazy" style="mix-blend-mode:multiply">
+                  <div class="tournament-image-shade">
+                  </div>
+                  <span class="tournament-badge tournament-badge--main">
+                    Main
+                  </span>
+                  <span class="tournament-index" aria-hidden="true">
+                    04
+                  </span>
+                </div>
+                <div class="tournament-info">
+                  <span class="tournament-date">
+                    Apr 11, 2026
+                  </span>
+                  <h3 class="tournament-name">
+                    Teamfight Tactics
+                    <span class="tournament-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </h3>
+                </div>
+              </a>
+              <a class="tournament-card" href="register.html" aria-label="NBA 2K tournament — Apr 10, 2026" style="--tournament-bg:#180000;--tournament-accent:#0075b5">
+                <div class="tournament-art">
+                  <img src="../assets/images/figma/game-tft.png" alt="" class="tournament-image tournament-image--contained" loading="lazy" style="mix-blend-mode:multiply">
+                  <div class="tournament-image-shade">
+                  </div>
+                  <span class="tournament-badge">
+                    Side
+                  </span>
+                  <span class="tournament-index" aria-hidden="true">
+                    05
+                  </span>
+                </div>
+                <div class="tournament-info">
+                  <span class="tournament-date">
+                    Apr 10, 2026
+                  </span>
+                  <h3 class="tournament-name">
+                    NBA 2K
+                    <span class="tournament-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </h3>
+                </div>
+              </a>
+              <a class="tournament-card" href="register.html" aria-label="FIFA tournament — Apr 10, 2026" style="--tournament-bg:#001e10;--tournament-accent:#0075b5">
+                <div class="tournament-art">
+                  <img src="../assets/images/figma/game-nba.png" alt="" class="tournament-image tournament-image--contained" loading="lazy" style="mix-blend-mode:multiply">
+                  <div class="tournament-image-shade">
+                  </div>
+                  <span class="tournament-badge">
+                    Side
+                  </span>
+                  <span class="tournament-index" aria-hidden="true">
+                    06
+                  </span>
+                </div>
+                <div class="tournament-info">
+                  <span class="tournament-date">
+                    Apr 10, 2026
+                  </span>
+                  <h3 class="tournament-name">
+                    FIFA
+                    <span class="tournament-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </h3>
+                </div>
+              </a>
+              <a class="tournament-card" href="register.html" aria-label="Tekken tournament — Apr 11, 2026" style="--tournament-bg:#280f00;--tournament-accent:#0075b5">
+                <div class="tournament-art">
+                  <svg viewBox="0 0 280 220" fill="none" width="100%" class="tekken-art">
+                    <path d="M80 190 L140 40 L200 190" stroke="#f97316" stroke-width="1.5" opacity="0.3" fill="none"/>
+                    <path d="M140 40 L140 190" stroke="#f97316" stroke-width="1" opacity="0.2"/>
+                    <path d="M95 145 L185 145" stroke="#f97316" stroke-width="0.8" opacity="0.2"/>
+                    <path d="M108 100 L172 100" stroke="#f97316" stroke-width="0.6" opacity="0.18"/>
+                    <circle cx="140" cy="75" r="18" fill="rgba(249,115,22,0.1)" stroke="#f97316" stroke-width="1.5" opacity="0.4"/>
+                    <circle cx="140" cy="75" r="6" fill="#f97316" opacity="0.35"/>
+                  </svg>
+                  <div class="tournament-image-shade">
+                  </div>
+                  <span class="tournament-badge">
+                    Side
+                  </span>
+                  <span class="tournament-index" aria-hidden="true">
+                    07
+                  </span>
+                </div>
+                <div class="tournament-info">
+                  <span class="tournament-date">
+                    Apr 11, 2026
+                  </span>
+                  <h3 class="tournament-name">
+                    Tekken
+                    <span class="tournament-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </h3>
+                </div>
+              </a>
+            </div>
+          </div>
+        </section>
+        <section id="sponsors" class="partners-section">
+          <div class="partners-wrap">
+            <h2 class="partners-heading">
+              Partners
+            </h2>
+            <div class="partners-grid">
+              <div class="partner-card">
+                <img src="../assets/images/figma/sponsor-3.png" alt="Pepsi" loading="lazy">
+              </div>
+              <div class="partner-card">
+                <img src="../assets/images/figma/sponsor-1.png" alt="Brite" loading="lazy">
+              </div>
+              <div class="partner-card partner-card--color">
+                <img src="../assets/images/figma/sponsor-new-gaidelis.png" alt="Gaidelis" loading="lazy">
+              </div>
+              <div class="partner-card">
+                <img src="../assets/images/figma/sponsor-4.png" alt="TopPC" loading="lazy">
+              </div>
+              <div class="partner-card">
+                <img src="../assets/images/figma/sponsor-5.png" alt="RPC.LT" loading="lazy">
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="contact" class="contact-section">
+          <div class="contact-grid">
+            <article class="contact-card contact-card--discord">
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3c-.2.4-.4.9-.6 1.2a18.3 18.3 0 0 0-5.5 0A12.6 12.6 0 0 0 8.7 3a19.7 19.7 0 0 0-4.9 1.4C.7 9 .2 13.5.6 18a19.9 19.9 0 0 0 6 3c.5-.6.9-1.3 1.2-2a12.7 12.7 0 0 1-1.9-.9l.4-.3a13.9 13.9 0 0 0 11.5 0l.4.3c-.6.4-1.2.7-1.9.9.4.7.8 1.4 1.2 2a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.5-13.7ZM8.4 15.3c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm7.2 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z" />
+                </svg>
+              </span>
+              <div>
+                <span class="contact-eyebrow">
+                  Community
+                </span>
+                <h2>
+                  Join our Discord
+                </h2>
+                <p>
+                  Get more information, event updates and answers from the MIDI community.
+                </p>
+              </div>
+              <a class="contact-button contact-button--discord" href="https://discord.gg/HwFhKe3Brn" target="_blank" rel="noopener noreferrer">
+                Join Discord
+                <span aria-hidden="true">
+                  →
+                </span>
+              </a>
+            </article>
+            <article class="contact-card">
+              <div>
+                <span class="contact-eyebrow">
+                  Contact
+                </span>
+                <h2>
+                  Questions?
+                </h2>
+                <p>
+                  Have a question? Get in touch with us.
+                </p>
+              </div>
+              <a class="contact-button" href="mailto:lan@midi.lt">
+                Get in touch
+                <span aria-hidden="true">
+                  →
+                </span>
+              </a>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer-inner wrap">
+        <span class="site-footer-copyright">
+          © 2026 MIDI. All rights reserved.
+        </span>
+        <div class="site-footer-policies" aria-label="Legal information">
+          <span>
+            Cookies policy
+          </span>
+          <span>
+            Privacy policy
+          </span>
+        </div>
+        <div class="site-footer-social">
+          <span class="site-footer-social-label">
+            Social
+          </span>
+          <span class="site-footer-divider" aria-hidden="true">
+          </span>
+          <div class="site-footer-icons">
+            <a href="https://www.instagram.com/midi.lt/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+              </svg>
+              <span class="social-preview" aria-hidden="true">
+                <span class="social-preview-header">
+                  <span>
+                    <strong>
+                      Instagram
+                    </strong>
+                    <small>
+                      @midi.lt
+                    </small>
+                  </span>
+                  <span class="social-preview-arrow">
+                    ↗
+                  </span>
+                </span>
+                <img src="../assets/images/figma/social-instagram-preview.png" alt="" loading="lazy">
+              </span>
+            </a>
+            <a href="https://www.facebook.com/midi.lt" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+              <span class="social-preview" aria-hidden="true">
+                <span class="social-preview-header">
+                  <span>
+                    <strong>
+                      Facebook
+                    </strong>
+                    <small>
+                      MIDI
+                    </small>
+                  </span>
+                  <span class="social-preview-arrow">
+                    ↗
+                  </span>
+                </span>
+                <img src="../assets/images/figma/social-facebook-preview.png" alt="" loading="lazy">
+              </span>
+            </a>
+            <a href="https://x.com/MIDI_LAN" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+              <span class="social-preview" aria-hidden="true">
+                <span class="social-preview-header">
+                  <span>
+                    <strong>
+                      X / Twitter
+                    </strong>
+                    <small>
+                      @MIDI_LAN
+                    </small>
+                  </span>
+                  <span class="social-preview-arrow">
+                    ↗
+                  </span>
+                </span>
+                <img src="../assets/images/figma/social-x-preview.png" alt="" loading="lazy">
+              </span>
+            </a>
+            <a href="https://www.tiktok.com/@midi.lt" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M14 3v10.2a4.6 4.6 0 1 1-4-4.56v2.95a1.75 1.75 0 1 0 1.15 1.64V3h2.85Zm0 0c.37 2.16 1.65 3.46 4 3.75v2.9c-1.67-.08-3.03-.58-4-1.48V3Z"/>
+              </svg>
+              <span class="social-preview" aria-hidden="true">
+                <span class="social-preview-header">
+                  <span>
+                    <strong>
+                      TikTok
+                    </strong>
+                    <small>
+                      @midi.lt
+                    </small>
+                  </span>
+                  <span class="social-preview-arrow">
+                    ↗
+                  </span>
+                </span>
+                <img src="../assets/images/figma/social-tiktok-preview.png" alt="" loading="lazy">
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>

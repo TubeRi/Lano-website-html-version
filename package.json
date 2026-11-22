@@ -1,0 +1,10 @@
+{
+  "name": "midi-lan-website",
+  "private": true,
+  "scripts": {
+    "start": "node server.cjs"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
