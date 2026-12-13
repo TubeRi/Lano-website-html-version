@@ -2,9 +2,16 @@
   "name": "midi-lan-website",
   "private": true,
   "scripts": {
-    "start": "node server.cjs"
+    "start": "node server.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "db:check": "node scripts/check-database.cjs",
+    "migrate:neon": "node scripts/migrate-neon.cjs"
   },
   "engines": {
     "node": ">=24"
+  },
+  "dependencies": {
+    "google-auth-library": "^10.9.1",
+    "pg": "^8.23.1"
   }
 }

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="../JS/auth-state.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Web Games | MIDI LAN Party</title>
@@ -10,13 +11,22 @@
 <link rel="stylesheet" href="../css/site.css">
 <link rel="stylesheet" href="../css/navigation-mobile.css" media="(max-width: 760px)">
 <link rel="stylesheet" href="../css/web-games.css">
+<link rel="stylesheet" href="../css/midi-arcade.css">
+<link rel="stylesheet" href="../css/game-layout.css">
+<link rel="stylesheet" href="../css/memory-native.css">
+<script src="../JS/game-layout.js" defer></script>
+<script src="../JS/game-results.js" defer></script>
 <script src="../JS/snake.js" defer></script>
 <script src="../JS/tetris.js" defer></script>
+<script src="../JS/leaderboards.js" defer></script>
 <script src="../JS/pacman.js" defer></script>
+<script src="../JS/memory.js" defer></script>
     <script src="../JS/api.js" defer></script>
     <script src="../JS/auth-nav.js" defer></script>
-  </head>
-<body class="app-shell">
+  <script src="../JS/language.js" defer></script>
+<link rel="stylesheet" href="../css/mobile.css">
+</head>
+<body class="app-shell games-shell">
 <header class="site-nav">
       <a class="site-brand" href="index.html" aria-label="MIDI">
         <img src="../assets/images/figma/logo-a.png" alt="MIDI" >
@@ -99,11 +109,17 @@
           <span class="game-card__title">Pac-Man</span>
         </button>
       </li>
+      <li>
+        <button class="game-card game-card--memory" type="button" popovertarget="game-memory">
+          <span class="game-card__art" aria-hidden="true"></span>
+          <span class="game-card__title">Memory</span>
+        </button>
+      </li>
     </ul>
   </div>
 </main>
 <footer><div class="wrap">&copy; 2026 MIDI Esports · Vilnius University</div></footer>
-<section class="web-game snake-panel" id="game-snake" popover aria-labelledby="game-snake-title">
+<section class="web-game snake-panel" id="game-snake" popover="manual" aria-labelledby="game-snake-title">
   <header class="web-game__header">
     <h2 id="game-snake-title">Snake</h2>
     <button class="web-game__close" type="button" popovertarget="game-snake" popovertargetaction="hide">Back to menu</button>
@@ -114,14 +130,13 @@
         <span>Score <strong id="snake-score">0</strong></span>
         <span id="snake-best-wrap" hidden>Personal best <strong id="snake-best">0</strong></span>
       </div>
-      <canvas class="game-board snake-game__board" id="snake-board" width="400" height="400" tabindex="0" aria-label="Snake game board" aria-describedby="snake-status">
+      <canvas class="game-board snake-game__board" id="snake-board" width="720" height="468" tabindex="0" aria-label="Snake game board" aria-describedby="snake-status">
         Snake requires canvas support.
       </canvas>
     </div>
     <p id="snake-status" role="status">Press Start when you are ready.</p>
     <div class="arcade-game__actions">
       <button class="web-game__close" id="snake-start" type="button" autofocus>Start</button>
-      <button class="web-game__close" id="snake-pause" type="button" disabled>Pause</button>
       <div class="arcade-game__controls" role="group" aria-label="Direction controls">
         <button class="web-game__close" type="button" data-direction="left" aria-label="Move left">&#8592;</button>
         <button class="web-game__close" type="button" data-direction="up" aria-label="Move up">&#8593;</button>
@@ -140,56 +155,94 @@
       <button class="web-game__close" id="snake-exit" type="button">Back to menu</button>
     </div>
   </dialog>
+  <aside class="tetris-leaderboard game-leaderboard" data-leaderboard="snake" aria-label="Snake global leaderboard">
+    <p class="tetris-leaderboard__eyebrow">MIDI ARCADE</p><h3>Global leaderboard</h3>
+    <p>Each player’s best saved score.</p>
+    
+    <p class="leaderboard-status" role="status">Loading scores...</p><ol class="leaderboard-list"></ol>
+    <div class="tetris-leaderboard__actions"><button type="button" class="web-game__close leaderboard-refresh">Refresh</button><button type="button" class="web-game__close leaderboard-more" hidden>Load more</button></div>
+  </aside>
 </section>
 
-<section class="web-game" id="game-tetris" popover aria-labelledby="game-tetris-title">
+<section class="web-game midi-arcade" id="game-tetris" popover aria-labelledby="game-tetris-title">
   <header class="web-game__header">
     <h2 id="game-tetris-title">Tetris</h2>
-    <button class="web-game__close" type="button" popovertarget="game-tetris" popovertargetaction="hide">Close</button>
+    <button class="web-game__close" type="button" popovertarget="game-tetris" popovertargetaction="hide">Back to menu</button>
   </header>
-  <div class="web-game__stage arcade-game">
-    <p>Score <strong id="tetris-score">0</strong> · Lines <strong id="tetris-lines">0</strong></p>
-    <canvas class="game-board tetris-game__board" id="tetris-board" width="240" height="480" tabindex="-1" aria-label="Tetris game board">
-      Tetris requires canvas support.
-    </canvas>
-    <p id="tetris-status" role="status">Press Start to play.</p>
-    <p>Arrow keys to move and rotate. Space to drop.</p>
-    <div class="arcade-game__actions">
-      <button class="web-game__close" id="tetris-start" type="button" autofocus>Start</button>
-      <div class="arcade-game__controls" role="group" aria-label="Tetris controls">
-        <button class="web-game__close" type="button" data-tetris-action="left" aria-label="Move left">←</button>
-        <button class="web-game__close" type="button" data-tetris-action="right" aria-label="Move right">→</button>
-        <button class="web-game__close" type="button" data-tetris-action="down" aria-label="Move down">↓</button>
-        <button class="web-game__close" type="button" data-tetris-action="rotate">Rotate</button>
-        <button class="web-game__close" type="button" data-tetris-action="drop">Drop</button>
+  <div class="midi-arcade__panel">
+    <aside class="midi-arcade__sidebar" aria-label="Tetris score and controls">
+      <div class="midi-arcade__stat"><span>Score</span><strong id="tetris-score">00000</strong></div>
+      <div class="midi-arcade__stat"><span>Pieces placed</span><strong id="tetris-placed">0</strong></div>
+      <div class="midi-arcade__stat"><span>Lines cleared</span><strong id="tetris-lines">0</strong></div>
+      <ul class="midi-arcade__help tetris-instructions" id="tetris-instructions">
+        <li><kbd>A</kbd> / <kbd>&larr;</kbd> Move left</li>
+        <li><kbd>D</kbd> / <kbd>&rarr;</kbd> Move right</li>
+        <li><kbd>W</kbd> / <kbd>&uarr;</kbd> Rotate</li>
+        <li><kbd>S</kbd> / <kbd>&darr;</kbd> Hold to fall faster</li>
+        <li><kbd>Space</kbd> Drop instantly</li>
+      </ul>
+      <p id="tetris-bonus" class="tetris-bonus">Place a piece to score</p>
+      <details class="tetris-points"><summary>Piece values</summary><p>I: 20 · O: 30 · T: 40 · S: 50 · Z: 60 · J: 70 · L: 80</p><p>Line clears: 1 = +200, 2 = +400, 3 = +600, 4 = +800.</p></details>
+      <div class="midi-arcade__actions">
+        <button class="midi-arcade__primary" id="tetris-start" type="button" autofocus>Start</button>
       </div>
-    </div>
+      <p class="midi-arcade__status" id="tetris-status" role="status">Press Start to play.</p>
+    </aside>
+    <div class="midi-arcade__stage midi-arcade__stage--tetris"><div class="midi-tetris-board"><canvas id="tetris-board" width="600" height="960" tabindex="0" aria-label="Tetris board" aria-describedby="tetris-instructions tetris-status">Tetris requires canvas support.</canvas><img src="../games/memory/midi-logo.png" alt="" aria-hidden="true"></div><div class="midi-dpad" role="group" aria-label="Tetris controls"><button type="button" data-tetris-action="rotate" aria-label="Rotate">&#8635;</button><button type="button" data-tetris-action="left" aria-label="Move left">&#8592;</button><button type="button" data-tetris-action="drop" aria-label="Hard drop">&#8615;</button><button type="button" data-tetris-action="right" aria-label="Move right">&#8594;</button><button type="button" data-tetris-action="down" aria-label="Move down">&#8595;</button></div></div>
+    <aside class="tetris-leaderboard" aria-labelledby="tetris-leaderboard-title">
+      <p class="tetris-leaderboard__eyebrow">MIDI ARCADE</p>
+      <h3 id="tetris-leaderboard-title">Leaderboard</h3>
+      <p>Each player's best saved score. Results update when a run ends. Sign in before starting to join the rankings.</p>
+      <p id="tetris-leaderboard-status" role="status">Loading scores...</p>
+      <ol id="tetris-leaderboard-list"></ol>
+      <div class="tetris-leaderboard__actions"><button type="button" class="web-game__close" id="tetris-leaderboard-refresh">Refresh</button><button type="button" class="web-game__close" id="tetris-leaderboard-more" hidden>Load more</button></div>
+    </aside>
   </div>
 </section>
 
-<section class="web-game" id="game-pacman" popover aria-labelledby="game-pacman-title">
+<section class="web-game midi-arcade" id="game-pacman" popover aria-labelledby="game-pacman-title">
   <header class="web-game__header">
     <h2 id="game-pacman-title">Pac-Man</h2>
-    <button class="web-game__close" type="button" popovertarget="game-pacman" popovertargetaction="hide">Close</button>
+    <button class="web-game__close" type="button" popovertarget="game-pacman" popovertargetaction="hide">Back to menu</button>
   </header>
-  <div class="web-game__stage arcade-game">
-    <p class="pacman-scoreboard">Score <strong id="pacman-score">0</strong></p>
-    <canvas class="game-board pacman-game__board" id="pacman-board" width="456" height="456" tabindex="0" aria-label="Pac-Man maze. Use arrow keys or W A S D to move." aria-describedby="pacman-instructions">
-      Pac-Man requires canvas support.
-    </canvas>
-    <p id="pacman-status" role="status" aria-live="polite">Press Start to play.</p>
-    <p id="pacman-instructions">Arrow keys or WASD to move. Eat all dots to win. Power pellets let you eat ghosts.</p>
-    <div class="arcade-game__actions">
-      <button class="web-game__close" id="pacman-start" type="button" autofocus>Start</button>
-      <button class="web-game__close" id="pacman-pause" type="button" disabled>Pause</button>
-      <div class="arcade-game__controls" role="group" aria-label="Pac-Man direction controls">
-        <button class="web-game__close" type="button" data-pacman-direction="left" aria-label="Move left">&#8592;</button>
-        <button class="web-game__close" type="button" data-pacman-direction="up" aria-label="Move up">&#8593;</button>
-        <button class="web-game__close" type="button" data-pacman-direction="down" aria-label="Move down">&#8595;</button>
-        <button class="web-game__close" type="button" data-pacman-direction="right" aria-label="Move right">&#8594;</button>
+  <div class="midi-arcade__panel">
+    <aside class="midi-arcade__sidebar" aria-label="Pac-Man score and controls">
+      <div class="midi-arcade__stat"><span>Score</span><strong id="pacman-score">00000</strong></div>
+      <p class="midi-arcade__help" id="pacman-instructions">Arrow keys or WASD to move. Each dot: +2 pts. Gaming gear: +50 pts and 8 seconds of ghost-eating power. Each ghost eaten: +100 pts.</p>
+      <div class="midi-arcade__actions">
+        <button class="midi-arcade__primary" id="pacman-start" type="button" autofocus>Start</button>
       </div>
-    </div>
+      <p class="midi-arcade__status" id="pacman-status" role="status">Press Start to play.</p>
+    </aside>
+    <div class="midi-arcade__stage midi-arcade__stage--pacman"><canvas class="midi-pacman-board" id="pacman-board" width="600" height="600" tabindex="0" aria-label="Pac-Man maze" aria-describedby="pacman-instructions pacman-status">Pac-Man requires canvas support.</canvas><div class="midi-dpad" role="group" aria-label="Pac-Man controls"><button type="button" data-pacman-direction="up" aria-label="Move up">&#8593;</button><button type="button" data-pacman-direction="left" aria-label="Move left">&#8592;</button><button type="button" data-pacman-direction="down" aria-label="Move down">&#8595;</button><button type="button" data-pacman-direction="right" aria-label="Move right">&#8594;</button></div></div>
   </div>
+  <aside class="tetris-leaderboard game-leaderboard" data-leaderboard="pacman" aria-label="pacman leaderboard">
+    <p class="tetris-leaderboard__eyebrow">MIDI ARCADE</p><h3>Leaderboard</h3>
+    <p>Each player’s best saved score.</p>
+    
+    <p class="leaderboard-status" role="status">Loading scores...</p><ol class="leaderboard-list"></ol>
+    <div class="tetris-leaderboard__actions"><button type="button" class="web-game__close leaderboard-refresh">Refresh</button><button type="button" class="web-game__close leaderboard-more" hidden>Load more</button></div>
+  </aside>
+</section>
+
+<section class="web-game memory-panel" id="game-memory" popover aria-labelledby="game-memory-title">
+  <header class="web-game__header">
+    <h2 id="game-memory-title">Memory</h2>
+    <button class="web-game__close" type="button" popovertarget="game-memory" popovertargetaction="hide">Back to menu</button>
+  </header>
+  <div class="memory-native">
+    <div class="memory-toolbar"><div role="group" aria-label="Memory mode"><button type="button" class="web-game__close" id="memory-pairs" aria-pressed="true">Pairs</button><button type="button" class="web-game__close" id="memory-triples" aria-pressed="false">Triples</button></div><button type="button" class="web-game__close" id="memory-restart">New game</button></div>
+    <div class="memory-stats"><span>Matches <strong id="memory-matches">0</strong></span><span>Attempts <strong id="memory-attempts">0</strong></span></div>
+    <p id="memory-message" role="status">Find all matching flags. Fewer attempts means a better result.</p>
+    <div id="memory-board" role="group" aria-label="Memory cards"></div>
+  </div>
+  <aside class="tetris-leaderboard game-leaderboard" data-leaderboard="memory" aria-label="memory leaderboard">
+    <p class="tetris-leaderboard__eyebrow">MIDI ARCADE</p><h3>Leaderboard</h3>
+    <p>Fewest attempts wins. Completed games only.</p>
+    <label>Mode <select class="leaderboard-mode"><option value="pairs">Pairs</option><option value="triples">Triples</option></select></label>
+    <p class="leaderboard-status" role="status">Loading scores...</p><ol class="leaderboard-list"></ol>
+    <div class="tetris-leaderboard__actions"><button type="button" class="web-game__close leaderboard-refresh">Refresh</button><button type="button" class="web-game__close leaderboard-more" hidden>Load more</button></div>
+  </aside>
 </section>
 </body>
 </html>

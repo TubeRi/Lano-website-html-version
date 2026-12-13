@@ -3,6 +3,15 @@
   const guestItems = document.querySelectorAll('.site-nav [data-auth="guest"]');
   const userItems = document.querySelectorAll('.site-nav [data-auth="user"]');
   let requestNumber = 0;
+  function display(signedIn) {
+    const state = signedIn ? 'user' : 'guest';
+    document.documentElement.dataset.navAuth = state;
+    try { sessionStorage.setItem('midi-nav-auth', state); } catch {}
+    for (const item of guestItems) item.hidden = signedIn;
+    for (const item of userItems) item.hidden = !signedIn;
+  }
+  const cached = document.documentElement.dataset.navAuth;
+  if (cached) display(cached === 'user');
 
   // Return users to the tournament they were registering for after signing in.
   if (location.pathname.endsWith("/registration.html")) {
@@ -18,12 +27,12 @@
     try {
       await window.MidiApi.request("/api/me");
       signedIn = true;
-    } catch {
-      // Keep account navigation hidden until the server confirms a session.
+    } catch (error) {
+      // Network failures should not make existing controls disappear.
+      if (error.status !== 401) return;
     }
     if (currentRequest !== requestNumber) return;
-    for (const item of guestItems) item.hidden = signedIn;
-    for (const item of userItems) item.hidden = !signedIn;
+    display(signedIn);
   }
   document.querySelectorAll(".nav-signout").forEach(button => {
     button.addEventListener("click", async () => {
@@ -33,8 +42,7 @@
       try {
         await window.MidiApi.request("/api/auth/logout", { method: "POST", body: "{}" });
         requestNumber++;
-        for (const item of guestItems) item.hidden = false;
-        for (const item of userItems) item.hidden = true;
+        display(false);
         window.dispatchEvent(new Event("midi-auth-changed"));
         location.assign(document.documentElement.lang === "lt" ? "index-lt.html" : "index.html");
       } catch (error) {

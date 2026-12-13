@@ -1,0 +1,161 @@
+/* Tetris and Pac-Man: MIDI arcade design from the Figma source. */
+.midi-arcade {
+  --arcade-blue: #16a5e6;
+  --arcade-bright: #33b6f0;
+  --arcade-border: #2c3339;
+  background: #090b0d;
+  font-family: "Dosis", sans-serif;
+  color: #f7f9fa;
+}
+.midi-arcade__panel {
+  display: grid;
+  grid-template-columns: minmax(230px, .55fr) minmax(0, 1.45fr);
+  width: min(100%, 1200px);
+  min-height: min(672px, 74dvh);
+  margin: auto;
+  border: 1px solid var(--arcade-border);
+  border-radius: 24px;
+  background: #111519;
+  box-shadow: 0 24px 70px #0000005c;
+  overflow: hidden;
+}
+.midi-arcade__sidebar {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 3vw, 40px);
+  border-right: 1px solid var(--arcade-border);
+  background: #171c21;
+}
+.midi-arcade__stat {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--arcade-border);
+}
+.midi-arcade__stat span {
+  color: #a9afb4;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.midi-arcade__stat strong {
+  color: var(--arcade-blue);
+  font-size: 25px;
+  letter-spacing: .05em;
+  font-variant-numeric: tabular-nums;
+}
+.midi-arcade__help { margin: 24px 0; color: #a9afb4; line-height: 1.6; }
+.midi-arcade__actions { display: grid; gap: 10px; margin-top: auto; }
+.midi-arcade__primary {
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 1px solid var(--arcade-blue);
+  border-radius: 11px;
+  background: var(--arcade-blue);
+  color: #fff;
+  font: 700 16px "Dosis", sans-serif;
+  cursor: pointer;
+}
+.midi-arcade #pacman-start { background: var(--arcade-blue); color: #fff; }
+.midi-arcade__primary:hover, .midi-arcade #pacman-start:hover { background: var(--arcade-bright); }
+.midi-arcade button:disabled { opacity: .4; cursor: default; }
+.midi-arcade :is(button, canvas):focus-visible { outline: 3px solid var(--arcade-bright); outline-offset: 3px; }
+.midi-arcade__status { min-height: 48px; margin: 16px 0 0; color: var(--arcade-blue); font-weight: 700; }
+.midi-arcade__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-width: 0;
+  padding: clamp(16px, 3vw, 40px);
+  background-image: linear-gradient(#2c333959 1px, transparent 1px), linear-gradient(90deg, #2c333959 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.midi-tetris-board {
+  position: relative;
+  width: min(100%, 400px, 36dvh);
+  padding: 6px;
+  border: 9px solid #07334a;
+  border-radius: 13px;
+  background: #061a25;
+  box-shadow: 0 24px 48px #00131f4d;
+}
+.midi-tetris-board canvas { display: block; width: 100%; height: auto; aspect-ratio: 10 / 16; }
+.midi-tetris-board img { position: absolute; width: 45%; left: 27.5%; top: 41%; opacity: .055; filter: brightness(0) invert(1); pointer-events: none; }
+.midi-pacman-board {
+  display: block;
+  box-sizing: border-box;
+  width: min(100%, 592px, 61dvh);
+  height: auto;
+  aspect-ratio: 1;
+  padding: 7px;
+  border: 8px solid #063a56;
+  border-radius: 14px;
+  background: #03141d;
+  box-shadow: 0 24px 48px #00131f5c;
+  touch-action: none;
+}
+.midi-dpad { display: none; grid-template-columns: repeat(3, 48px); gap: 6px; }
+.midi-dpad button {
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--arcade-border);
+  border-radius: 11px;
+  background: #111519;
+  color: var(--arcade-blue);
+  font: 700 20px "Dosis", sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.midi-dpad button:hover { border-color: var(--arcade-blue); background: #0b3549; }
+.midi-dpad button:first-child { grid-column: 2; }
+.midi-dpad button:nth-child(2) { grid-column: 1; }
+.midi-dpad button:nth-child(5) { grid-column: 2; }
+@media (max-width: 700px) {
+  .midi-arcade__panel { grid-template-columns: 1fr; min-height: auto; }
+  .midi-arcade__sidebar { padding: 20px; border-right: 0; border-bottom: 1px solid var(--arcade-border); }
+  .midi-arcade__help { margin: 16px 0; }
+  .midi-arcade__status { min-height: 24px; }
+  .midi-tetris-board { width: min(100%, 288px); }
+  .midi-pacman-board { width: min(100%, 592px); }
+  .midi-dpad { display: grid; }
+}
+@media (pointer: coarse) { .midi-dpad { display: grid; } }
+
+/* Larger MIDI Tetris arena, with the grid confined to the canvas. */
+.tetris-leaderboard { min-width: 0; padding: 24px; background: #10191f; border-left: 1px solid #33b6f033; overflow: auto; }
+.tetris-leaderboard h3 { margin: 0; font-size: 30px; }
+.tetris-leaderboard p { color: #a9afb4; font-size: 14px; }
+.tetris-leaderboard .tetris-leaderboard__eyebrow { color: #33b6f0; letter-spacing: .16em; font-weight: 700; font-size: 11px; }
+.tetris-leaderboard ol { list-style: none; padding: 0; margin: 16px 0; }
+.tetris-leaderboard li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 14px 0; border-bottom: 1px solid #ffffff12; }
+.tetris-leaderboard li strong { display: block; overflow-wrap: anywhere; }
+.tetris-leaderboard time { display: block; font-size: 12px; color: #899ba9; }
+.tetris-leaderboard li b, .tetris-leaderboard__rank { color: #33b6f0; font-variant-numeric: tabular-nums; }
+.tetris-leaderboard__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#game-tetris { width: calc(100% - 24px); height: calc(100dvh - 24px); padding: 18px; }
+#game-tetris .midi-arcade__panel { width: min(100%, 1700px); min-height: 0; height: 100%; grid-template-columns: minmax(210px, .7fr) minmax(0, 1.3fr) minmax(250px, .8fr); }
+#game-tetris .midi-arcade__stage { background: radial-gradient(ellipse at center, #10324955, transparent 70%), #090e13; padding: 12px; }
+#game-tetris .midi-tetris-board { width: min(100%, 520px, calc((100dvh - 140px) * .625)); border: 3px solid #087db7; padding: 3px; border-radius: 8px; box-shadow: 0 0 32px #0395dc20; }
+#game-tetris .midi-arcade__sidebar { padding: clamp(18px, 2.5vw, 36px); }
+#game-tetris .midi-arcade__stat strong { font-size: clamp(30px, 4vw, 52px); color: #33b6f0; }
+#game-tetris .midi-arcade__help { margin: 18px 0; }
+.tetris-bonus { min-height: 24px; color: #8cddff; font-weight: 700; }
+.tetris-instructions { display: grid; gap: 8px; padding: 0; list-style: none; }
+.tetris-instructions li { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.tetris-instructions kbd { min-width: 24px; padding: 2px 6px; border: 1px solid #33b6f044; border-radius: 4px; background: #0b354955; color: #b7e9ff; font: inherit; text-align: center; }
+.tetris-points { margin: 0 0 20px; color: #a9afb4; font-size: 14px; }
+.tetris-points summary { cursor: pointer; color: #33b6f0; }
+@media (max-width: 700px) {
+  #game-tetris .midi-arcade__panel { grid-template-columns: 1fr; height: auto; }
+  #game-tetris .midi-arcade__sidebar { padding: 16px; }
+  #game-tetris .midi-tetris-board { width: min(100%, 420px); }
+}
+@media (min-width: 701px) and (max-width: 1050px) {
+  #game-tetris .midi-arcade__panel { grid-template-columns: 220px minmax(0, 1fr); height: auto; }
+  .tetris-leaderboard { grid-column: 1 / -1; }
+}

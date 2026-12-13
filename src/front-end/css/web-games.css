@@ -71,6 +71,22 @@
 }
 
 .game-card--pacman { --game-color: #ffd950; }
+.game-card--memory { --game-color: #60aaff; }
+.game-card--memory .game-card__art {
+  position: relative;
+  width: 23%;
+  aspect-ratio: 3 / 4;
+  border: 2px solid #b4e1ff;
+  border-radius: 6px;
+  box-shadow: -12px 8px 0 -2px #0b1018, -12px 8px 0 0 #60aaff;
+}
+.game-card--memory .game-card__art::after {
+  position: absolute;
+  inset: 20%;
+  background: url('../games/memory/midi-logo.png') center / contain no-repeat;
+  filter: brightness(0) invert(1);
+  content: '';
+}
 .game-card--pacman .game-card__art {
   border-radius: 50%;
   background: conic-gradient(var(--game-color) 55deg, transparent 55deg 125deg, var(--game-color) 125deg);
@@ -122,6 +138,19 @@
 }
 
 .web-game::backdrop { background: rgb(0 0 0 / 82%); }
+
+.memory-game-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  border-radius: 8px;
+  background: #0c0e10;
+}
+.memory-panel:popover-open {
+  grid-template-rows: auto minmax(0, 1fr);
+}
 
 .web-game__header {
   display: flex;
@@ -175,9 +204,9 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1;
-  border: 0;
-  background: #a5d348;
+  aspect-ratio: 20 / 13;
+  border: 1px solid rgba(57, 189, 248, 0.24);
+  background: #0d192a;
   touch-action: none;
 }
 
@@ -214,11 +243,11 @@
 }
 
 #snake-retry {
-  background: #65e59b;
+  background: #39bdf8;
   color: #090e17;
 }
 
-#snake-retry:hover { background: #adffc9; }
+#snake-retry:hover { background: #8ddcff; }
 
 .tetris-game__board {
   display: block;
@@ -247,22 +276,22 @@
   color: #090e17;
 }
 #pacman-start:hover { background: #ffe78f; }
-#pacman-pause:disabled { opacity: 0.45; cursor: default; }
 
 #game-snake {
-  width: min(560px, calc(100% - 24px));
+  width: min(920px, calc(100% - 24px));
   height: auto;
   max-height: calc(100dvh - 24px);
   padding: 20px;
 }
 .snake-stage { min-width: 0; }
 .snake-frame {
-  width: min(400px, 76vw, 48dvh);
+  width: min(780px, 100%, calc(68dvh * 1.5));
   max-width: 100%;
   overflow: hidden;
   padding: 0 14px 14px;
   border-radius: 18px;
-  background: #578833;
+  background: #080d16;
+  border: 1px solid rgba(57, 189, 248, .28);
 }
 .snake-scoreboard {
   display: flex;
@@ -271,12 +300,12 @@
   gap: 8px 18px;
   margin-inline: -14px;
   padding: 14px;
-  background: #476f2d;
+  background: #0c192b;
   color: #fff;
   font-size: 15px;
 }
 .snake-scoreboard strong { margin-left: 6px; }
-#snake-start { background: #65e59b; color: #090e17; }
+#snake-start { background: #39bdf8; color: #090e17; }
 #game-snake button:disabled { opacity: .45; cursor: default; }
 #game-snake [hidden] { display: none !important; }
 .snake-result p { margin: 8px 0 16px; }

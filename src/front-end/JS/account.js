@@ -6,6 +6,53 @@
   const authForm = document.querySelector("#auth-form");
   const profileForm = document.querySelector("#profile-form");
   const status = document.querySelector("#account-status");
+  const googleButton = document.querySelector("#google-signin");
+  const googleConnect = document.querySelector("#google-connect");
+  const googleHint = document.querySelector("#google-auth-hint");
+  const oauthErrors = {
+    existing_account: "You already have an account with this email. Log in with your password, then choose Connect Google account.",
+    email_mismatch: "Choose the Google account that uses the same email as your MIDI account.",
+    already_linked: "This Google account is already connected to a MIDI account.",
+    link_session: "Your session changed. Log in again before connecting Google.",
+    expired: "This Google sign-in attempt expired. Please try again.",
+    cancelled: "Google sign-in was cancelled. You can try again or use your password.",
+    unavailable: "Google sign-in is not available yet. Please use email and password.",
+    failed: "Google sign-in could not be completed. Please try again."
+  };
+  const initialError = new URLSearchParams(location.search).get("oauth_error");
+  if (initialError) {
+    const clean = new URL(location.href);
+    clean.searchParams.delete("oauth_error");
+    history.replaceState(null, "", clean.pathname + clean.search + clean.hash);
+  }
+  async function refreshGoogle() {
+    try {
+      const config = await api("/api/auth/google/status");
+      googleButton.disabled = !config.enabled;
+      googleConnect.disabled = !config.enabled || config.connected;
+      googleHint.textContent = config.enabled ? "Use Google to create an account or sign in." : "Google sign-in will be available soon. You can use email and password now.";
+      document.querySelector("#google-connection-status").textContent = config.connected ? "Google account connected" : "";
+    } catch {
+      googleButton.disabled = true;
+      googleConnect.disabled = true;
+      googleHint.textContent = "Google sign-in is temporarily unavailable.";
+    }
+  }
+  async function startGoogle(button) {
+    button.disabled = true;
+    status.textContent = "Opening Google sign-in...";
+    try {
+      const next = new URLSearchParams(location.search).get("next");
+      const endpoint = "/api/auth/google/start" + (next ? "?next=" + encodeURIComponent(next) : "");
+      const result = await api(endpoint, { method: "POST", body: "{}" });
+      location.assign(result.url);
+    } catch (error) {
+      status.textContent = error.message;
+      await refreshGoogle();
+    }
+  }
+  googleButton.addEventListener("click", () => startGoogle(googleButton));
+  googleConnect.addEventListener("click", () => startGoogle(googleConnect));
   let mode = "login";
   let accountRequest = 0;
 
@@ -21,17 +68,55 @@
     document.querySelector("#login-invite").hidden = !signup;
     document.querySelector("#signup-invite").hidden = signup;
     document.querySelector("#account-heading").textContent = signup ? "Create account" : "Log in";
+    document.querySelector("#google-signin-label").textContent = signup ? "Sign up with Google" : "Continue with Google";
     status.textContent = "";
   }
   document.querySelector("#show-login").addEventListener("click", () => setMode("login"));
   document.querySelector("#show-signup").addEventListener("click", () => setMode("signup"));
   setMode(new URLSearchParams(location.search).get("mode") === "signup" ? "signup" : "login");
 
+  let resultsRequest = 0;
+  let resultsOffset = 0;
+  async function loadGameResults(append = false) {
+    const request = ++resultsRequest;
+    const game = document.querySelector("#results-game").value;
+    const history = document.querySelector("#web-game-history");
+    const note = document.querySelector("#web-results-status");
+    const more = document.querySelector("#results-more");
+    if (!append) { resultsOffset = 0; history.replaceChildren(); }
+    more.disabled = true;
+    note.textContent = "Loading results...";
+    try {
+      const data = await api("/api/games/results?game=" + game + "&offset=" + resultsOffset);
+      if (request !== resultsRequest || dashboard.hidden) return;
+      const best = document.querySelector("#web-game-best");
+      best.replaceChildren();
+      for (const item of data.best.filter(item => item.game_id === game)) {
+        const memory = game === "memory";
+        best.append(element("p", (memory ? (item.mode === "triples" ? "Triples" : "Pairs") + " best: " : "Personal best: ") + (memory ? item.lowest + " attempts" : item.highest + " points") + " · " + item.runs + " runs", "account-game-best"));
+      }
+      for (const item of data.results) {
+        const row = element("tr", "");
+        const date = new Date(item.played_at).toLocaleString(document.documentElement.lang, { dateStyle: "medium", timeStyle: "short" });
+        row.append(element("td", date), element("td", item.score + (game === "memory" ? " attempts" : " points")), element("td", item.mode || "—"));
+        history.append(row);
+      }
+      resultsOffset += data.results.length;
+      more.hidden = !data.hasMore;
+      note.textContent = resultsOffset ? "" : "No results yet. Play a game to record your first score.";
+    } catch { if (request === resultsRequest) note.textContent = "Results could not be loaded. Please try again."; }
+    finally { if (request === resultsRequest) more.disabled = false; }
+  }
+  document.querySelector("#results-game").addEventListener("change", () => loadGameResults());
+  document.querySelector("#results-more").addEventListener("click", () => loadGameResults(true));
+
   function showUser(user) {
     accountRequest++;
     window.dispatchEvent(new Event("midi-auth-changed"));
+    refreshGoogle();
     auth.hidden = true;
     dashboard.hidden = false;
+    loadGameResults();
     document.querySelector("#dashboard-heading").textContent = user.profile.displayName || user.profile.fullName || "Your account";
     profileForm.elements.email.value = user.email;
     for (const [key, value] of Object.entries(user.profile)) {
@@ -119,11 +204,14 @@
     try {
       await api("/api/auth/logout", { method: "POST", body: "{}" });
       accountRequest++;
+      resultsRequest++;
+      document.querySelector("#web-game-history").replaceChildren();
       profileForm.reset();
       document.querySelector("#account-tournaments").replaceChildren();
       auth.hidden = false;
       dashboard.hidden = true;
       window.dispatchEvent(new Event("midi-auth-changed"));
+      await refreshGoogle();
       status.textContent = "You're signed out.";
     } catch (error) { status.textContent = error.message; }
     finally { event.target.disabled = false; }
@@ -150,5 +238,8 @@
   window.addEventListener("pageshow", event => {
     if (event.persisted) refreshAccount();
   });
-  refreshAccount(true);
+  refreshGoogle();
+  refreshAccount(!initialError).then(() => {
+    if (initialError) status.textContent = oauthErrors[initialError] || oauthErrors.failed;
+  });
 })();

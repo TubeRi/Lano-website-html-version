@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="lt" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="midi-logo.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dosis:wght@400;500;600;700&display=swap">
+  <title>Vėliavų poros</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="#game" class="brand"><img src="midi-logo.png" alt="MIDI" width="44" height="46"></a>
+    <div class="preferences">
+      <select id="language" aria-label="Kalba">
+        <option value="lt" lang="lt">LT</option>
+        <option value="en" lang="en">EN</option>
+      </select>
+      <button id="theme" type="button" aria-label="Tamsi tema" aria-pressed="true"></button>
+    </div>
+  </header>
+  <main id="game">
+    <div class="hero">
+    <p id="brand-caption">Matematikų ir informatikų dienos</p>
+    <h1>Vėliavų poros</h1>
+    <p id="instructions">Atversk po dvi korteles ir surask visas vienodų vėliavų poras.</p>
+    </div>
+    <div class="game-panel">
+    <div class="toolbar">
+      <div class="mode-control">
+        <span id="mode-label" class="field-label">Žaidimo režimas</span>
+        <div class="mode-switcher" role="group" aria-labelledby="mode-label">
+          <button id="normal-mode" type="button" aria-pressed="true">Įprastas</button>
+          <button id="triple-mode" type="button" aria-pressed="false">Trigubas</button>
+        </div>
+      </div>
+      <label for="player-name"><span id="player-label">Vardas rezultatui išsaugoti (neprivalomas)</span>
+        <input id="player-name" type="text" maxlength="40" aria-describedby="player-hint">
+        <small id="player-hint">Nebūtina, bet reikalinga rezultatui išsaugoti</small>
+      </label>
+      <button id="restart" type="button">Pradėti iš naujo</button>
+    </div>
+    <div class="play-area">
+      <div id="score">
+        <span><span id="match-label"></span> <strong id="match-count"></strong></span>
+        <span><span id="attempt-label"></span> <strong id="attempt-count"></strong></span>
+      </div>
+      <p id="message" role="status"></p>
+      <div id="board" aria-label="Vėliavų kortelės"></div>
+    </div>
+    </div>
+    <section aria-labelledby="results-title">
+      <h2 id="results-title">Geriausi sesijos rezultatai</h2>
+      <p id="no-results">Dar nėra išsaugotų rezultatų.</p>
+      <ol id="results"></ol>
+    </section>
+  </main>
+  <footer><span id="footer-caption">Matematikų ir informatikų dienos</span></footer>
+  <dialog id="victory" aria-labelledby="victory-title" aria-describedby="victory-score">
+    <h2 id="victory-title">Sveikiname, laimėjai!</h2>
+    <p id="victory-score"></p>
+    <button id="try-again" type="button" autofocus>Žaisti dar kartą</button>
+  </dialog>
+</body>
+</html>
+

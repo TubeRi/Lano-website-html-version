@@ -1,0 +1,91 @@
+/* Shared phone and tablet layout, loaded after page-specific styles. */
+@media (max-width: 760px) {
+  html { overflow-x: clip; scroll-padding-top: 130px; }
+  body { min-width: 0; overflow-x: clip; }
+  *, *::before, *::after { box-sizing: border-box; }
+  img, video, iframe { max-width: 100%; }
+  .wrap { width: min(100% - 24px, 1120px); }
+  .site-nav { padding: 8px 12px 0; gap: 8px; align-items: center; }
+  .site-brand { padding-left: 0; margin-right: auto; }
+  .site-brand img { max-height: 42px; width: auto; }
+  .site-nav nav { flex-basis: 100%; order: 4; width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .site-nav nav ul { min-width: 100%; width: max-content; justify-content: flex-start; gap: 0; margin: 0; padding: 0; }
+  .site-nav nav a { min-height: 44px; display: flex; align-items: center; padding: 10px 11px; font-size: 12px; white-space: nowrap; }
+  .nav-user-actions { gap: 10px; margin: 0; min-height: 44px; }
+  .nav-account, .nav-signout { min-height: 44px; }
+  .language-switcher { margin-left: 4px; flex-shrink: 0; }
+  .site-nav nav::-webkit-scrollbar { display: none; }
+  h1 { overflow-wrap: anywhere; }
+  input, select, textarea { max-width: 100%; min-width: 0; font-size: 16px; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  .account-page { padding-block: 28px 40px; width: calc(100% - 24px); }
+  .account-panel { padding: 20px 16px; }
+  .account-columns { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .account-dashboard-heading { flex-wrap: wrap; gap: 12px; }
+  .account-stats { gap: 12px; }
+  .account-stats article { min-width: 0; padding: 16px; }
+  .account-results-table { font-size: 12px; }
+  .account-results-table th, .account-results-table td { padding: 10px 5px; overflow-wrap: anywhere; }
+  .register-form, .register-form--valorant, .register-player-fields > div, .register-captain-fields > div { grid-template-columns: minmax(0, 1fr); }
+  .register-form fieldset { min-width: 0; padding: 14px; }
+  .register-form label { min-width: 0; }
+  .register-card { min-width: 0; }
+  .site-footer-inner { flex-wrap: wrap; padding-block: 24px; gap: 18px; }
+  .site-footer-social { flex-wrap: wrap; }
+  .games-page { padding-block: 28px 40px; }
+  .game-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .game-card__title { font-size: 21px; }
+
+  /* The game is first; rankings follow in the same vertical scrolling area. */
+  .games-shell .web-game:popover-open,
+  .games-shell #game-snake:popover-open,
+  .games-shell #game-pacman:popover-open,
+  .games-shell #game-memory:popover-open,
+  .games-shell #game-tetris:popover-open {
+    display: flex; flex-direction: column; align-items: stretch;
+    overflow-y: auto; overflow-x: hidden; gap: 12px; padding: 10px;
+    -webkit-overflow-scrolling: touch; touch-action: pan-y;
+  }
+  .games-shell .web-game__header { flex: 0 0 auto; gap: 8px; }
+  .games-shell .web-game__header h2 { font-size: 28px; }
+  .games-shell .web-game__close { min-height: 44px; }
+  .games-shell .midi-arcade__panel,
+  .games-shell #game-tetris .midi-arcade__panel {
+    display: flex; flex-direction: column; flex: 0 0 auto;
+    height: auto; min-height: 0; overflow: visible; width: 100%;
+  }
+  .games-shell .midi-arcade__sidebar,
+  .games-shell #game-tetris .midi-arcade__sidebar {
+    overflow: visible; padding: 14px; border-right: 0; border-bottom: 1px solid #ffffff20;
+  }
+  .games-shell .midi-arcade__stat { padding: 8px 0; }
+  .games-shell #game-tetris .midi-arcade__stat strong { font-size: 28px; }
+  .games-shell .midi-arcade__help { margin: 12px 0; font-size: 14px; }
+  .games-shell .midi-arcade__status { min-height: 0; margin-top: 10px; }
+  .games-shell .midi-arcade__stage,
+  .games-shell #game-tetris .midi-arcade__stage { flex: 0 0 auto; padding: 10px; gap: 12px; min-height: 0; }
+  .games-shell #game-tetris .midi-tetris-board { width: min(100%, 340px, calc((100dvh - var(--game-nav-height) - 100px) * .625)); }
+  .games-shell #game-pacman .midi-pacman-board { width: min(100%, 520px); }
+  .games-shell .midi-dpad { display: grid; }
+  .games-shell #game-snake > .snake-stage { flex: 0 0 auto; display: flex; flex-direction: column; overflow: visible; width: 100%; }
+  .games-shell .snake-frame { width: 100%; padding: 0 8px 8px; }
+  .games-shell .snake-scoreboard { margin-inline: -8px; padding: 10px; }
+  .games-shell .snake-game__board { width: 100%; height: auto; }
+  .games-shell .tetris-leaderboard,
+  .games-shell #game-tetris .tetris-leaderboard,
+  .games-shell #game-snake > .game-leaderboard {
+    flex: 0 0 auto; width: 100%; max-height: none; overflow: visible;
+    grid-column: auto; grid-row: auto; border-left: 0; border-top: 1px solid #33b6f033; padding: 18px 14px;
+  }
+  .games-shell .tetris-leaderboard li { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; }
+  .games-shell .tetris-leaderboard__rank { grid-column: auto; }
+  .games-shell .memory-native { flex: 0 0 auto; height: auto; padding: 8px; }
+  .games-shell #memory-board { grid-auto-rows: auto; gap: 6px; }
+  .games-shell .memory-card { aspect-ratio: 1; min-height: 50px; }
+  .games-shell #memory-board[data-triple] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 380px) {
+  .site-nav nav a { padding-inline: 9px; font-size: 11px; }
+  .nav-user-actions { gap: 7px; }
+  .nav-account, .nav-signout { font-size: 12px; }
+}

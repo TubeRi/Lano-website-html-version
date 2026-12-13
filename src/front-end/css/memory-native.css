@@ -1,0 +1,17 @@
+.memory-native { display: grid; grid-template-rows: auto auto auto minmax(0, 1fr); min-width: 0; min-height: 0; gap: 10px; padding: 12px; background: #080f18; border: 1px solid #33b6f033; border-radius: 12px; }
+.memory-toolbar, .memory-stats { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.memory-toolbar button[aria-pressed="true"] { background: #0075b5; border-color: #33b6f0; }
+.memory-stats { justify-content: flex-start; gap: 32px; color: #a9afb4; }
+.memory-stats strong { color: #33b6f0; margin-left: 8px; }
+#memory-message { margin: 0; color: #a9afb4; font-size: 14px; }
+#memory-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: clamp(4px, 1vw, 12px); min-height: 0; }
+#memory-board[data-triple] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.memory-card { min-width: 0; min-height: 0; border: 1px solid #33b6f066; border-radius: 9px; background: linear-gradient(140deg, #123f60, #072334); color: #fff; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; padding: 6px; font: inherit; overflow: hidden; }
+.memory-card:hover { border-color: #8dddff; background-color: #123f60; }
+.memory-card:focus-visible { outline: 3px solid #8dddff; outline-offset: -3px; }
+.memory-card img { width: 35%; max-height: 65%; object-fit: contain; filter: brightness(0) invert(1); pointer-events: none; }
+.memory-card[data-open] { background: #172534; }
+.memory-card[data-matched] { border-color: #55c99e; background: #123b35; }
+.memory-card .memory-flag { width: 60%; max-height: 65%; aspect-ratio: 1.5; border-radius: 3px; box-shadow: 0 0 0 1px #ffffff22; }
+.memory-card small { font-size: clamp(9px, 1vw, 14px); }
+@media (max-width: 700px) { .memory-native { padding: 6px; gap: 6px; } .memory-toolbar { gap: 4px; } .memory-toolbar button { padding: 4px; font-size: 12px; min-height: 34px; } #memory-board[data-triple] { grid-template-columns: repeat(4, minmax(0, 1fr)); } .memory-card small { display: none; } }

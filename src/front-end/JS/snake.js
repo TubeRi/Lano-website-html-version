@@ -1,4 +1,5 @@
 (() => {
+  let saveResult = null;
   "use strict";
   const panel = document.querySelector("#game-snake");
   if (!panel) return;
@@ -10,7 +11,6 @@
   const bestWrap = panel.querySelector("#snake-best-wrap");
   const status = panel.querySelector("#snake-status");
   const startButton = panel.querySelector("#snake-start");
-  const pauseButton = panel.querySelector("#snake-pause");
   const result = panel.querySelector("#snake-result");
   const resultTitle = panel.querySelector("#snake-result-title");
   const resultScore = panel.querySelector("#snake-result-score");
@@ -20,6 +20,7 @@
   const retryButton = panel.querySelector("#snake-retry");
   const exitButton = panel.querySelector("#snake-exit");
   const columns = 20;
+  const rows = 13;
   const cellSize = board.width / columns;
   const stepTime = 125;
   const directions = {
@@ -32,14 +33,15 @@
   background.width = board.width;
   background.height = board.height;
   const backgroundContext = background.getContext("2d");
-  for (let y = 0; y < columns; y++) {
+  for (let y = 0; y < rows; y++) {
     for (let x = 0; x < columns; x++) {
-      backgroundContext.fillStyle = (x + y) % 2 ? "#a4d146" : "#acd951";
+      backgroundContext.fillStyle = (x + y) % 2 ? "#0d192a" : "#102038";
       backgroundContext.fillRect(x * cellSize, y * cellSize, cellSize, cellSize);
     }
   }
 
   let snake, previousSnake, food, direction, turns;
+  let foodType = null;
   let state = "ready";
   let frame = null;
   let lastTime = null;
@@ -80,31 +82,76 @@
   function placeFood() {
     const occupied = new Set(snake.map(cell => `${cell.x},${cell.y}`));
     const openCells = [];
-    for (let y = 0; y < columns; y++) {
+    for (let y = 0; y < rows; y++) {
       for (let x = 0; x < columns; x++) {
         if (!occupied.has(`${x},${y}`)) openCells.push({ x, y });
       }
     }
     return openCells[Math.floor(Math.random() * openCells.length)];
   }
+  function spawnFood() {
+    const choices = ["controller", "mouse", "keyboard"].filter(type => type !== foodType);
+    foodType = choices[Math.floor(Math.random() * choices.length)];
+    food = placeFood();
+  }
   function stopAnimation() {
     if (frame !== null) cancelAnimationFrame(frame);
     frame = null;
     lastTime = null;
   }
+  function drawFood() {
+    context.save();
+    context.translate((food.x + 0.5) * cellSize, (food.y + 0.5) * cellSize);
+    context.scale(cellSize / 24, cellSize / 24);
+    context.lineWidth = 1.8;
+    context.lineCap = "round";
+    context.lineJoin = "round";
+    context.fillStyle = "#39bdf8";
+    context.strokeStyle = "#e8f7ff";
+    if (foodType === "controller") {
+      context.beginPath();
+      context.moveTo(-6, -5);
+      context.quadraticCurveTo(-10, -5, -10, 5);
+      context.quadraticCurveTo(-10, 9, -5, 5);
+      context.lineTo(5, 5);
+      context.quadraticCurveTo(10, 9, 10, 5);
+      context.quadraticCurveTo(10, -5, 6, -5);
+      context.closePath();
+      context.fill();
+      context.stroke();
+      context.strokeStyle = "#05203a";
+      context.beginPath();
+      context.moveTo(-7, 0); context.lineTo(-2, 0);
+      context.moveTo(-4.5, -2.5); context.lineTo(-4.5, 2.5);
+      context.stroke();
+      context.fillStyle = "#05203a";
+      for (const [x, y] of [[5, -1.5], [7, 1]]) {
+        context.beginPath(); context.arc(x, y, 1.2, 0, Math.PI * 2); context.fill();
+      }
+    } else if (foodType === "mouse") {
+      context.beginPath();
+      context.ellipse(0, 0, 6.5, 10, 0, 0, Math.PI * 2);
+      context.fill(); context.stroke();
+      context.strokeStyle = "#05203a";
+      context.beginPath();
+      context.moveTo(0, -9); context.lineTo(0, -2);
+      context.moveTo(-6, -1); context.lineTo(6, -1);
+      context.stroke();
+    } else {
+      context.beginPath();
+      context.roundRect(-10.5, -6.5, 21, 13, 2);
+      context.fill(); context.stroke();
+      context.fillStyle = "#05203a";
+      for (const y of [-3.5, 0]) {
+        for (const x of [-7, -3.5, 0, 3.5, 7]) context.fillRect(x - 1, y - 1, 2, 2);
+      }
+      context.fillRect(-5, 3, 10, 1.5);
+    }
+    context.restore();
+  }
   function draw(progress = 1) {
     context.drawImage(background, 0, 0);
-    if (food) {
-      const x = (food.x + 0.5) * cellSize, y = (food.y + 0.5) * cellSize;
-      context.fillStyle = "#ec542c";
-      context.beginPath();
-      context.arc(x, y, cellSize * 0.36, 0, Math.PI * 2);
-      context.fill();
-      context.fillStyle = "#46812f";
-      context.beginPath();
-      context.ellipse(x + 3, y - 9, 5, 2.5, -0.5, 0, Math.PI * 2);
-      context.fill();
-    }
+    if (food) drawFood();
     const positions = snake.map((cell, index) => {
       const previous = previousSnake[index] || previousSnake[previousSnake.length - 1];
       return {
@@ -112,8 +159,7 @@
         y: (previous.y + (cell.y - previous.y) * progress + 0.5) * cellSize
       };
     });
-    context.strokeStyle = "#4578e8";
-    context.lineWidth = cellSize * 0.8;
+    // Layered strokes keep the dragon smooth as it moves between grid cells.
     context.lineCap = "round";
     context.lineJoin = "round";
     context.beginPath();
@@ -121,37 +167,144 @@
       if (index === 0) context.moveTo(cell.x, cell.y);
       else context.lineTo(cell.x, cell.y);
     });
+    context.strokeStyle = "#123c27";
+    context.lineWidth = cellSize * 0.84;
     context.stroke();
-    const head = positions[0];
-    const perpendicular = { x: -direction.y, y: direction.x };
-    for (const side of [-1, 1]) {
-      const x = head.x + direction.x * cellSize * 0.17 + perpendicular.x * side * cellSize * 0.23;
-      const y = head.y + direction.y * cellSize * 0.17 + perpendicular.y * side * cellSize * 0.23;
-      context.fillStyle = "#fff";
+    context.strokeStyle = "#39ad52";
+    context.lineWidth = cellSize * 0.70;
+    context.stroke();
+    context.strokeStyle = "#78d765";
+    context.lineWidth = cellSize * 0.29;
+    context.stroke();
+
+    // Small golden dorsal plates and green scales run down its back.
+    positions.slice(1).forEach((cell, index) => {
+      const ahead = positions[index];
+      const angle = Math.atan2(ahead.y - cell.y, ahead.x - cell.x);
+      context.save();
+      context.translate(cell.x, cell.y);
+      context.rotate(angle);
+      context.scale(cellSize, cellSize);
+      context.fillStyle = "#e8c55a";
+      context.strokeStyle = "#32672d";
+      context.lineWidth = 0.035;
       context.beginPath();
-      context.arc(x, y, cellSize * 0.15, 0, Math.PI * 2);
+      context.moveTo(0.20, 0);
+      context.lineTo(-0.08, -0.13);
+      context.lineTo(-0.23, 0);
+      context.lineTo(-0.08, 0.13);
+      context.closePath();
       context.fill();
-      context.fillStyle = "#1e397b";
+      context.stroke();
+      context.fillStyle = "#238c43";
+      for (const side of [-1, 1]) {
+        context.beginPath();
+        context.ellipse(0.04, side * 0.23, 0.075, 0.04, 0, 0, Math.PI * 2);
+        context.fill();
+      }
+      context.restore();
+    });
+    drawDragonHead(positions[0]);
+  }
+  function drawDragonHead(head) {
+    context.save();
+    context.translate(head.x, head.y);
+    context.rotate(Math.atan2(direction.y, direction.x));
+    context.scale(cellSize, cellSize);
+    context.lineJoin = "round";
+    context.lineCap = "round";
+    context.lineWidth = 0.045;
+    context.strokeStyle = "#123c27";
+
+    // Swept horns and pointed cheek frills make the head readable from above.
+    for (const side of [-1, 1]) {
+      context.fillStyle = "#f1d88a";
       context.beginPath();
-      context.arc(x + direction.x * 1.5, y + direction.y * 1.5, cellSize * 0.075, 0, Math.PI * 2);
+      context.moveTo(-0.15, side * 0.25);
+      context.quadraticCurveTo(-0.34, side * 0.41, -0.49, side * 0.43);
+      context.lineTo(-0.30, side * 0.13);
+      context.closePath();
+      context.fill();
+      context.stroke();
+      context.fillStyle = "#2da64e";
+      context.beginPath();
+      context.moveTo(-0.05, side * 0.22);
+      context.lineTo(-0.27, side * 0.48);
+      context.lineTo(-0.33, side * 0.22);
+      context.closePath();
+      context.fill();
+      context.stroke();
+    }
+    context.fillStyle = "#49bf59";
+    context.beginPath();
+    context.moveTo(-0.34, -0.23);
+    context.quadraticCurveTo(-0.12, -0.42, 0.12, -0.27);
+    context.lineTo(0.36, -0.21);
+    context.quadraticCurveTo(0.49, 0, 0.36, 0.21);
+    context.lineTo(0.12, 0.27);
+    context.quadraticCurveTo(-0.12, 0.42, -0.34, 0.23);
+    context.closePath();
+    context.fill();
+    context.stroke();
+
+    context.fillStyle = "#8cdd72";
+    context.beginPath();
+    context.ellipse(0.24, 0, 0.18, 0.17, 0, 0, Math.PI * 2);
+    context.fill();
+    for (const side of [-1, 1]) {
+      // Amber eyes with slit pupils, dark nostrils, and tiny ivory fangs.
+      context.fillStyle = "#ffdc62";
+      context.beginPath();
+      context.ellipse(0.01, side * 0.23, 0.115, 0.085, side * -0.25, 0, Math.PI * 2);
+      context.fill();
+      context.stroke();
+      context.fillStyle = "#102b21";
+      context.beginPath();
+      context.ellipse(0.035, side * 0.23, 0.025, 0.065, 0, 0, Math.PI * 2);
+      context.fill();
+      context.beginPath();
+      context.ellipse(0.32, side * 0.085, 0.035, 0.025, 0, 0, Math.PI * 2);
+      context.fill();
+      context.fillStyle = "#fff3cf";
+      context.beginPath();
+      context.moveTo(0.20, side * 0.20);
+      context.lineTo(0.26, side * 0.30);
+      context.lineTo(0.31, side * 0.19);
+      context.closePath();
       context.fill();
     }
+    context.strokeStyle = "#28733b";
+    context.lineWidth = 0.025;
+    context.beginPath();
+    context.moveTo(0.23, -0.18);
+    context.quadraticCurveTo(0.39, 0, 0.23, 0.18);
+    context.stroke();
+    context.fillStyle = "#e8c55a";
+    context.beginPath();
+    context.moveTo(-0.02, 0);
+    context.lineTo(-0.18, -0.08);
+    context.lineTo(-0.29, 0);
+    context.lineTo(-0.18, 0.08);
+    context.closePath();
+    context.fill();
+    context.restore();
   }
+
   function reset() {
     stopAnimation();
     runNumber++;
     state = "ready";
-    snake = [{ x: 9, y: 10 }, { x: 8, y: 10 }, { x: 7, y: 10 }];
+    const startX = Math.floor(columns / 2);
+    const startY = Math.floor(rows / 2);
+    snake = [0, 1, 2].map(offset => ({ x: startX - offset, y: startY }));
     previousSnake = snake.map(cell => ({ ...cell }));
     direction = directions.right;
     turns = [];
     accumulator = 0;
-    food = placeFood();
+    spawnFood();
     showScore();
-    status.textContent = "Press Start when you are ready. Arrow keys or WASD to move.";
+    status.textContent = "Collect gaming gear. Press Start when you are ready.";
     startButton.disabled = false;
-    pauseButton.disabled = true;
-    pauseButton.textContent = "Pause";
     saveStatus.textContent = "";
     if (result.open) result.close();
     draw();
@@ -180,10 +333,10 @@
     }
   }
   function finish(won = false) {
+    saveResult?.(currentScore());
     stopAnimation();
     state = "finished";
     startButton.disabled = true;
-    pauseButton.disabled = true;
     draw();
     resultTitle.textContent = won ? "You filled the board!" : "Game Over";
     resultScore.textContent = String(currentScore());
@@ -199,14 +352,14 @@
     const head = { x: snake[0].x + direction.x, y: snake[0].y + direction.y };
     const eatsFood = food && sameCell(head, food);
     const occupied = eatsFood ? snake : snake.slice(0, -1);
-    if (head.x < 0 || head.x >= columns || head.y < 0 || head.y >= columns || occupied.some(cell => sameCell(cell, head))) {
+    if (head.x < 0 || head.x >= columns || head.y < 0 || head.y >= rows || occupied.some(cell => sameCell(cell, head))) {
       finish();
       return;
     }
     previousSnake = snake.map(cell => ({ ...cell }));
     snake.unshift(head);
     if (eatsFood) {
-      food = placeFood();
+      spawnFood();
       showScore();
     } else snake.pop();
     if (!food) finish(true);
@@ -226,11 +379,11 @@
     frame = requestAnimationFrame(animate);
   }
   function start() {
-    if (state !== "ready") return;
+    if (state !== "ready" && state !== "paused") return;
+    if (state === "ready") { runAccount = accountCheck; saveResult = window.MidiResults.begin("snake"); }
     state = "playing";
-    runAccount = accountCheck;
+    startButton.textContent = "Start";
     startButton.disabled = true;
-    pauseButton.disabled = false;
     status.textContent = "Arrow keys, WASD, or direction buttons to move.";
     board.focus({ preventScroll: true });
     frame = requestAnimationFrame(animate);
@@ -239,14 +392,9 @@
     if (state === "playing") {
       stopAnimation();
       state = "paused";
-      pauseButton.textContent = "Resume";
+      startButton.disabled = false;
+      startButton.textContent = "Resume";
       status.textContent = "Paused. Press Resume to continue.";
-    } else if (state === "paused") {
-      state = "playing";
-      pauseButton.textContent = "Pause";
-      status.textContent = "Arrow keys, WASD, or direction buttons to move.";
-      board.focus({ preventScroll: true });
-      frame = requestAnimationFrame(animate);
     }
   }
   function steer(turn) {
@@ -265,13 +413,13 @@
       bestWrap.hidden = true;
       accountCheck = loadBest();
     } else {
+      if (state === "playing" || state === "paused") saveResult?.(currentScore());
       stopAnimation();
       state = "closed";
       if (result.open) result.close();
     }
   });
   startButton.addEventListener("click", start);
-  pauseButton.addEventListener("click", pause);
   retryButton.addEventListener("click", () => { reset(); start(); });
   exitButton.addEventListener("click", exit);
   result.addEventListener("cancel", event => { event.preventDefault(); exit(); });
