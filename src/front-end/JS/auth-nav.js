@@ -15,7 +15,7 @@
 
   // Return users to the tournament they were registering for after signing in.
   if (location.pathname.endsWith("/registration.html")) {
-    for (const link of document.querySelectorAll('.site-nav [data-auth="guest"] a')) {
+    for (const link of document.querySelectorAll('.site-nav [data-auth="guest"] a, .site-nav a.nav-mobile-login')) {
       const url = new URL(link.href, location.href);
       url.searchParams.set("next", location.pathname + location.search);
       link.href = url.href;

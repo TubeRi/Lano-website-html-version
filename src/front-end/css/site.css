@@ -2871,6 +2871,11 @@ option {
 }
 
 /* Account dashboard and reusable outlined actions. */
+.registration-thanks { width: min(440px, calc(100% - 32px)); padding: 28px; border: 1px solid #33b6f066; border-radius: 12px; background: #101519; color: #fff; text-align: center; }
+.registration-thanks::backdrop { background: #000b; backdrop-filter: blur(4px); }
+.registration-thanks h2 { margin-top: 0; }
+.registration-thanks p { color: #a9afb4; }
+.registration-thanks form { margin-top: 14px; }
 .account-results-column { display: grid; align-content: start; gap: 24px; min-width: 0; }
 .account-results-column > .account-panel { min-width: 0; }
 #results-game { width: 100%; margin: 8px 0 16px; padding: 12px; color: #fff; background: #08090d; border: 1px solid #60aaff55; border-radius: 4px; font: inherit; }

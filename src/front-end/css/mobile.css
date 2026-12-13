@@ -1,5 +1,33 @@
 /* Shared phone and tablet layout, loaded after page-specific styles. */
+.partners-track, .partners-group { display: contents; }
+.partners-group--copy { display: none; }
 @media (max-width: 760px) {
+  .partners-grid { display: block; overflow: hidden; width: 100%; }
+  .partners-track { display: flex; width: max-content; animation: partners-loop 24s linear infinite; will-change: transform; }
+  .partners-group, .partners-group--copy { display: flex; flex: 0 0 auto; align-items: center; gap: 14px; padding-right: 14px; }
+  .partners-group .partner-card { width: 150px; height: 100px; min-height: 0; flex: 0 0 150px; margin: 0; }
+  .partners-group .partner-card img { max-width: 120px; max-height: 64px; object-fit: contain; }
+  @keyframes partners-loop { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .partners-track { animation: none; }
+  .partners-grid { overflow-x: auto; }
+  .partners-group--copy { display: none; }
+}
+@media (max-width: 760px), (hover: none), (pointer: coarse) {
+  .site-footer .social-preview,
+  .site-footer-icons a:hover .social-preview,
+  .site-footer-icons a:focus-visible .social-preview {
+    display: none !important;
+    pointer-events: none;
+  }
+}
+.site-nav > .nav-mobile-login { display: none; }
+@media (max-width: 760px) {
+  .site-nav > .nav-mobile-login { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 12px; color: #c8d4e8; border: 1px solid #60aaff55; border-radius: 4px; text-decoration: none; font-size: 14px; white-space: nowrap; }
+  .site-nav > .nav-mobile-login[hidden] { display: none; }
+  html[data-nav-auth="guest"] .site-nav li[data-auth="guest"],
+  .site-nav nav li[data-auth="guest"] { display: none !important; }
   html { overflow-x: clip; scroll-padding-top: 130px; }
   body { min-width: 0; overflow-x: clip; }
   *, *::before, *::after { box-sizing: border-box; }
@@ -11,7 +39,7 @@
   .site-nav nav { flex-basis: 100%; order: 4; width: 100%; overflow-x: auto; scrollbar-width: none; }
   .site-nav nav ul { min-width: 100%; width: max-content; justify-content: flex-start; gap: 0; margin: 0; padding: 0; }
   .site-nav nav a { min-height: 44px; display: flex; align-items: center; padding: 10px 11px; font-size: 12px; white-space: nowrap; }
-  .nav-user-actions { gap: 10px; margin: 0; min-height: 44px; }
+  .nav-user-actions { gap: 10px; margin: 0; padding-inline: 8px; min-height: 44px; }
   .nav-account, .nav-signout { min-height: 44px; }
   .language-switcher { margin-left: 4px; flex-shrink: 0; }
   .site-nav nav::-webkit-scrollbar { display: none; }
@@ -64,13 +92,13 @@
   .games-shell .midi-arcade__status { min-height: 0; margin-top: 10px; }
   .games-shell .midi-arcade__stage,
   .games-shell #game-tetris .midi-arcade__stage { flex: 0 0 auto; padding: 10px; gap: 12px; min-height: 0; }
-  .games-shell #game-tetris .midi-tetris-board { width: min(100%, 340px, calc((100dvh - var(--game-nav-height) - 100px) * .625)); }
+  .games-shell #game-tetris .midi-tetris-board { width: min(100%, 440px, 48dvh); }
   .games-shell #game-pacman .midi-pacman-board { width: min(100%, 520px); }
   .games-shell .midi-dpad { display: grid; }
   .games-shell #game-snake > .snake-stage { flex: 0 0 auto; display: flex; flex-direction: column; overflow: visible; width: 100%; }
   .games-shell .snake-frame { width: 100%; padding: 0 8px 8px; }
   .games-shell .snake-scoreboard { margin-inline: -8px; padding: 10px; }
-  .games-shell .snake-game__board { width: 100%; height: auto; }
+  .games-shell .snake-game__board { width: 100%; height: min(68dvh, 560px); aspect-ratio: auto; object-fit: fill; }
   .games-shell .tetris-leaderboard,
   .games-shell #game-tetris .tetris-leaderboard,
   .games-shell #game-snake > .game-leaderboard {
@@ -79,7 +107,10 @@
   }
   .games-shell .tetris-leaderboard li { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; }
   .games-shell .tetris-leaderboard__rank { grid-column: auto; }
-  .games-shell .memory-native { flex: 0 0 auto; height: auto; padding: 8px; }
+  .games-shell #game-memory .memory-native { flex: 0 0 auto; height: auto; min-height: 78dvh; padding: 8px; }
+  .games-shell #game-memory #memory-board { min-height: 60dvh; }
+  .games-shell .arcade-game__controls button,
+  .games-shell .midi-dpad button { min-width: 48px; min-height: 48px; touch-action: manipulation; }
   .games-shell #memory-board { grid-auto-rows: auto; gap: 6px; }
   .games-shell .memory-card { aspect-ratio: 1; min-height: 50px; }
   .games-shell #memory-board[data-triple] { grid-template-columns: repeat(4, minmax(0, 1fr)); }

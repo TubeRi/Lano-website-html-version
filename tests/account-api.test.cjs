@@ -53,6 +53,13 @@ test("existing password accounts, sessions, profiles, scores and tournament regi
   assert.equal(list.data.registrations.length, 1);
   const registeredId = list.data.registrations[0].id;
   assert.equal((await request("/api/registrations/" + registeredId, "PATCH", { status: "played" }, cookie)).status, 200);
+  for (const gameId of ["cs2", "lol", "valorant", "tft", "tekken", "fifa", "hearts-of-iron", "nba-2k"]) {
+    const one = { ...registration, tournament: { id: gameId } };
+    if (["cs2", "lol", "valorant"].includes(gameId)) one.team = { name: "Test team", players: [{ inGameId: "Player#1234", ranks: { current: "Gold", highest: "Gold" } }] };
+    const result = await request("/api/registrations", "POST", one, cookie);
+    assert.equal(result.status, 200, "Single-player registration failed for " + gameId);
+    if (one.team) assert.equal(result.data.registration.data.team.players.length, 1);
+  }
   for (const gameId of ["snake", "tetris", "pacman", "memory"]) {
     const result = { id: require("node:crypto").randomUUID(), userId: id, gameId, score: 12, mode: gameId === "memory" ? "pairs" : "" };
     assert.equal((await request("/api/games/results", "POST", result, cookie)).status, 200);

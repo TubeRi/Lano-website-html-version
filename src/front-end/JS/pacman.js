@@ -329,6 +329,21 @@
     if (state !== "paused") { if (state === "playing") saveResult?.(score); reset(); }
     start();
   });
+  let touchStart = null;
+  board.addEventListener("pointerdown", event => {
+    if (event.pointerType === "mouse") return;
+    touchStart = { x: event.clientX, y: event.clientY };
+    board.setPointerCapture(event.pointerId);
+  });
+  board.addEventListener("pointerup", event => {
+    if (!touchStart) return;
+    const dx = event.clientX - touchStart.x, dy = event.clientY - touchStart.y;
+    touchStart = null;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 12) return;
+    const name = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up");
+    steer(name);
+  });
+  board.addEventListener("pointercancel", () => { touchStart = null; });
   panel.addEventListener("keydown", event => {
     if (!panel.matches(":popover-open") || event.altKey || event.ctrlKey || event.metaKey) return;
     const turn = keys[event.key] || keys[event.key.toLowerCase()];

@@ -11,9 +11,9 @@
     <link rel="stylesheet" href="../css/site.css">
     <script src="../JS/api.js" defer></script>
     <script src="../JS/auth-nav.js" defer></script>
-    <script src="../JS/registration.js" defer></script>
+    <script src="../JS/registration.js?v=single-player-2" defer></script>
   <script src="../JS/language.js" defer></script>
-<link rel="stylesheet" href="../css/mobile.css">
+<link rel="stylesheet" href="../css/mobile.css?v=auth-mobile-2">
 </head>
   <body class="app-shell">
     <a class="skip-link" href="#main">
@@ -69,6 +69,7 @@
         </button>
         <span class="nav-auth-status" role="status" hidden></span>
       </div>
+      <a class="nav-mobile-login" data-auth="guest" href="account.html?mode=login">Log in</a>
       <div class="language-switcher" aria-label="Language">
         <a href="register.html" lang="en" aria-current="true">
           EN
@@ -292,5 +293,11 @@
         </div>
       </div>
     </footer>
+    <dialog id="registration-thanks" class="registration-thanks" aria-labelledby="registration-thanks-title">
+      <h2 id="registration-thanks-title">Thank you for registering!</h2>
+      <p>Your registration has been saved to your account.</p>
+      <a class="account-button" href="account.html#account-tournaments">View in my profile</a>
+      <form method="dialog"><button class="account-button" type="submit">Close</button></form>
+    </dialog>
   </body>
 </html>

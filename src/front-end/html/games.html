@@ -12,19 +12,19 @@
 <link rel="stylesheet" href="../css/navigation-mobile.css" media="(max-width: 760px)">
 <link rel="stylesheet" href="../css/web-games.css">
 <link rel="stylesheet" href="../css/midi-arcade.css">
-<link rel="stylesheet" href="../css/game-layout.css">
-<link rel="stylesheet" href="../css/memory-native.css">
-<script src="../JS/game-layout.js" defer></script>
-<script src="../JS/game-results.js" defer></script>
-<script src="../JS/snake.js" defer></script>
-<script src="../JS/tetris.js" defer></script>
+<link rel="stylesheet" href="../css/game-layout.css?v=mobile-2">
+<link rel="stylesheet" href="../css/memory-native.css?v=mobile-2">
+<script src="../JS/game-layout.js?v=mobile-2" defer></script>
+<script src="../JS/game-results.js?v=mobile-2" defer></script>
+<script src="../JS/snake.js?v=mobile-2" defer></script>
+<script src="../JS/tetris.js?v=mobile-2" defer></script>
 <script src="../JS/leaderboards.js" defer></script>
-<script src="../JS/pacman.js" defer></script>
-<script src="../JS/memory.js" defer></script>
+<script src="../JS/pacman.js?v=mobile-2" defer></script>
+<script src="../JS/memory.js?v=mobile-2" defer></script>
     <script src="../JS/api.js" defer></script>
     <script src="../JS/auth-nav.js" defer></script>
   <script src="../JS/language.js" defer></script>
-<link rel="stylesheet" href="../css/mobile.css">
+<link rel="stylesheet" href="../css/mobile.css?v=mobile-2">
 </head>
 <body class="app-shell games-shell">
 <header class="site-nav">
@@ -77,6 +77,7 @@
         </button>
         <span class="nav-auth-status" role="status" hidden></span>
       </div>
+      <a class="nav-mobile-login" data-auth="guest" href="account.html?mode=login">Log in</a>
       <div class="language-switcher" aria-label="Language">
         <a href="games.html" lang="en" aria-current="true">
           EN

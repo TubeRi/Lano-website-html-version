@@ -83,6 +83,7 @@
     const fieldset = document.getElementById(id);
     fieldset.hidden = !game.team;
     fieldset.disabled = !game.team;
+    fieldset.querySelectorAll("input, select").forEach(control => { control.disabled = !game.team; });
   }
   function playerField(captionText, name, isRank = false) {
     const label = document.createElement("label");
@@ -109,7 +110,8 @@
   if (game.team) {
     document.querySelector("#players-label").textContent = gameId === "valorant" ? tr.riotIds : tr.players;
     const players = document.querySelector("#player-inputs");
-    for (let number = 1; number <= 5; number++) {
+    // Temporary single-player team registration for testing.
+    for (let number = 1; number <= 1; number++) {
       const row = document.createElement("div");
       row.className = "registration-player-row";
       row.append(
@@ -123,6 +125,7 @@
   for (const name of ["highestRank", "currentRank"]) {
     const input = form.elements.namedItem(name);
     input.disabled = Boolean(game.team);
+    input.required = !game.team;
     input.closest("label").hidden = Boolean(game.team);
   }
   const accountStatus = document.querySelector("#registration-account-status");
@@ -199,7 +202,7 @@
     if (game.team) {
       registration.team = {
         name: value("teamName"),
-        players: Array.from({ length: 5 }, (_, index) => ({
+        players: Array.from({ length: 1 }, (_, index) => ({
           number: index + 1,
           inGameId: value(`player${index + 1}GameId`),
           ranks: {
@@ -219,6 +222,12 @@
         method: "POST", body: JSON.stringify(registration)
       });
       status.textContent = tr.saved.replace("{tournament}", game.name);
+      const popup = document.querySelector("#registration-thanks");
+      popup.querySelector("h2").textContent = lang === "lt" ? "Ačiū už registraciją!" : "Thank you for registering!";
+      popup.querySelector("p").textContent = lang === "lt" ? "Jūsų registracija išsaugota paskyroje." : "Your registration has been saved to your account.";
+      popup.querySelector("a").textContent = lang === "lt" ? "Peržiūrėti paskyroje" : "View in my profile";
+      popup.querySelector("a").href = "account.html?lang=" + lang + "#account-tournaments";
+      popup.showModal();
     } catch (error) {
       status.textContent = error.message || tr.error;
     } finally {

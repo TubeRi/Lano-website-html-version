@@ -127,10 +127,10 @@ function registration(input) {
   };
   const ranks = value => ({ current: text(value?.current, 100, true), highest: text(value?.highest, 100, true) });
   if (teamGames.has(id)) {
-    if (!Array.isArray(input.team?.players) || input.team.players.length !== 5) fail(400, "Enter all five players.");
+    if (!Array.isArray(input.team?.players) || input.team.players.length < 1) fail(400, "Enter one player for testing or a full team of five.");
     result.team = {
       name: text(input.team.name, 100, true),
-      players: input.team.players.map((player, index) => ({
+      players: input.team.players.slice(0, 1).map((player, index) => ({
         number: index + 1, inGameId: text(player.inGameId, 100, true), ranks: ranks(player.ranks)
       }))
     };
