@@ -131,7 +131,7 @@
         <span>Score <strong id="snake-score">0</strong></span>
         <span id="snake-best-wrap" hidden>Personal best <strong id="snake-best">0</strong></span>
       </div>
-      <canvas class="game-board snake-game__board" id="snake-board" width="720" height="468" tabindex="0" aria-label="Snake game board" aria-describedby="snake-status">
+      <canvas class="game-board snake-game__board" id="snake-board" width="672" height="432" tabindex="0" aria-label="Snake game board" aria-describedby="snake-status">
         Snake requires canvas support.
       </canvas>
     </div>
@@ -184,12 +184,9 @@
       </ul>
       <p id="tetris-bonus" class="tetris-bonus">Place a piece to score</p>
       <details class="tetris-points"><summary>Piece values</summary><p>I: 20 · O: 30 · T: 40 · S: 50 · Z: 60 · J: 70 · L: 80</p><p>Line clears: 1 = +200, 2 = +400, 3 = +600, 4 = +800.</p></details>
-      <div class="midi-arcade__actions">
-        <button class="midi-arcade__primary" id="tetris-start" type="button" autofocus>Start</button>
-      </div>
       <p class="midi-arcade__status" id="tetris-status" role="status">Press Start to play.</p>
     </aside>
-    <div class="midi-arcade__stage midi-arcade__stage--tetris"><div class="midi-tetris-board"><canvas id="tetris-board" width="600" height="960" tabindex="0" aria-label="Tetris board" aria-describedby="tetris-instructions tetris-status">Tetris requires canvas support.</canvas><img src="../games/memory/midi-logo.png" alt="" aria-hidden="true"></div><div class="midi-dpad" role="group" aria-label="Tetris controls"><button type="button" data-tetris-action="rotate" aria-label="Rotate">&#8635;</button><button type="button" data-tetris-action="left" aria-label="Move left">&#8592;</button><button type="button" data-tetris-action="drop" aria-label="Hard drop">&#8615;</button><button type="button" data-tetris-action="right" aria-label="Move right">&#8594;</button><button type="button" data-tetris-action="down" aria-label="Move down">&#8595;</button></div></div>
+    <div class="midi-arcade__stage midi-arcade__stage--tetris"><div class="midi-tetris-board"><canvas id="tetris-board" width="600" height="960" tabindex="0" aria-label="Tetris board" aria-describedby="tetris-instructions tetris-status">Tetris requires canvas support.</canvas><img src="../games/memory/midi-logo.png" alt="" aria-hidden="true"></div><div class="midi-dpad" role="group" aria-label="Tetris controls"><button type="button" data-tetris-action="rotate" aria-label="Rotate">&#8635;</button><button type="button" data-tetris-action="left" aria-label="Move left">&#8592;</button><button type="button" data-tetris-action="drop" aria-label="Hard drop">&#8615;</button><button type="button" data-tetris-action="right" aria-label="Move right">&#8594;</button><button type="button" data-tetris-action="down" aria-label="Move down">&#8595;</button></div><div class="tetris-start-actions"><button class="midi-arcade__primary" id="tetris-start" type="button" autofocus>Start</button></div></div>
     <aside class="tetris-leaderboard" aria-labelledby="tetris-leaderboard-title">
       <p class="tetris-leaderboard__eyebrow">MIDI ARCADE</p>
       <h3 id="tetris-leaderboard-title">Leaderboard</h3>
@@ -210,12 +207,9 @@
     <aside class="midi-arcade__sidebar" aria-label="Pac-Man score and controls">
       <div class="midi-arcade__stat"><span>Score</span><strong id="pacman-score">00000</strong></div>
       <p class="midi-arcade__help" id="pacman-instructions">Arrow keys or WASD to move. Each dot: +2 pts. Gaming gear: +50 pts and 8 seconds of ghost-eating power. Each ghost eaten: +100 pts.</p>
-      <div class="midi-arcade__actions">
-        <button class="midi-arcade__primary" id="pacman-start" type="button" autofocus>Start</button>
-      </div>
       <p class="midi-arcade__status" id="pacman-status" role="status">Press Start to play.</p>
     </aside>
-    <div class="midi-arcade__stage midi-arcade__stage--pacman"><canvas class="midi-pacman-board" id="pacman-board" width="600" height="600" tabindex="0" aria-label="Pac-Man maze" aria-describedby="pacman-instructions pacman-status">Pac-Man requires canvas support.</canvas><div class="midi-dpad" role="group" aria-label="Pac-Man controls"><button type="button" data-pacman-direction="up" aria-label="Move up">&#8593;</button><button type="button" data-pacman-direction="left" aria-label="Move left">&#8592;</button><button type="button" data-pacman-direction="down" aria-label="Move down">&#8595;</button><button type="button" data-pacman-direction="right" aria-label="Move right">&#8594;</button></div></div>
+    <div class="midi-arcade__stage midi-arcade__stage--pacman"><canvas class="midi-pacman-board" id="pacman-board" width="600" height="600" tabindex="0" aria-label="Pac-Man maze" aria-describedby="pacman-instructions pacman-status">Pac-Man requires canvas support.</canvas><div class="midi-dpad" role="group" aria-label="Pac-Man controls"><button type="button" data-pacman-direction="up" aria-label="Move up">&#8593;</button><button type="button" data-pacman-direction="left" aria-label="Move left">&#8592;</button><button type="button" data-pacman-direction="down" aria-label="Move down">&#8595;</button><button type="button" data-pacman-direction="right" aria-label="Move right">&#8594;</button></div><div class="pacman-start-actions"><button class="midi-arcade__primary" id="pacman-start" type="button" autofocus>Start</button></div></div>
   </div>
   <aside class="tetris-leaderboard game-leaderboard" data-leaderboard="pacman" aria-label="pacman leaderboard">
     <p class="tetris-leaderboard__eyebrow">MIDI ARCADE</p><h3>Leaderboard</h3>

@@ -19,8 +19,8 @@
   const saveStatus = panel.querySelector("#snake-save-status");
   const retryButton = panel.querySelector("#snake-retry");
   const exitButton = panel.querySelector("#snake-exit");
-  const columns = 20;
-  const rows = 13;
+  const columns = 14;
+  const rows = 9;
   const cellSize = board.width / columns;
   const stepTime = 125;
   const directions = {
@@ -102,7 +102,7 @@
   function drawFood() {
     context.save();
     context.translate((food.x + 0.5) * cellSize, (food.y + 0.5) * cellSize);
-    context.scale(cellSize / 24, cellSize / 24);
+    context.scale(cellSize / 21, cellSize / 21);
     context.lineWidth = 1.8;
     context.lineCap = "round";
     context.lineJoin = "round";

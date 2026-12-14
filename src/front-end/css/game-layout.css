@@ -26,6 +26,19 @@ html:has(.games-shell.is-playing) { overflow: hidden; }
 }
 .games-shell .web-game:popover-open { grid-template-rows: auto minmax(0, 1fr); padding: 6px 12px 10px; gap: 6px; overflow: hidden; }
 .games-shell #game-tetris .midi-arcade__stage { justify-content: flex-start; }
+.games-shell #game-tetris .midi-dpad { display: grid; grid-template-columns: repeat(3, clamp(56px, 5vw, 72px)); gap: 8px; flex: none; }
+.games-shell #game-tetris .midi-dpad button { width: 100%; height: clamp(56px, 5vw, 72px); font-size: 30px; }
+.tetris-start-actions { width: min(100%, 300px); flex: none; }
+.tetris-start-actions #tetris-start { width: 100%; min-height: 52px; margin: 0; font-size: 18px; }
+#game-pacman .midi-dpad { grid-template-columns: repeat(3, 62px); grid-template-rows: repeat(3, 62px); gap: 8px; flex: none; }
+#game-pacman .midi-dpad button { width: 62px; height: 62px; font-size: 30px; }
+#game-pacman [data-pacman-direction="up"] { grid-column: 2; grid-row: 1; }
+#game-pacman [data-pacman-direction="left"] { grid-column: 1; grid-row: 2; }
+#game-pacman [data-pacman-direction="right"] { grid-column: 3; grid-row: 2; }
+#game-pacman [data-pacman-direction="down"] { grid-column: 2; grid-row: 3; }
+.pacman-start-actions { width: min(100%, 300px); flex: none; }
+.pacman-start-actions #pacman-start { width: 100%; min-height: 52px; margin: 0; font-size: 18px; }
+.games-shell #game-pacman .midi-arcade__stage { overflow-y: auto; }
 .games-shell .midi-arcade__panel,
 .games-shell #game-tetris .midi-arcade__panel { min-height: 0; height: 100%; margin-block: 0; grid-template-rows: minmax(0, 1fr); }
 .games-shell .midi-arcade__sidebar { min-height: 0; overflow-y: auto; }

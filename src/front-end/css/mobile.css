@@ -1,4 +1,11 @@
 /* Shared phone and tablet layout, loaded after page-specific styles. */
+/* Keyboard controls on desktop; directional buttons on phone-sized screens. */
+@media (min-width: 761px) {
+  .games-shell .arcade-game__controls,
+  .games-shell .midi-dpad,
+  .games-shell #game-snake .arcade-game__controls,
+  .games-shell #game-tetris .midi-dpad { display: none; }
+}
 .partners-track, .partners-group { display: contents; }
 .partners-group--copy { display: none; }
 @media (max-width: 760px) {
@@ -98,7 +105,7 @@
   .games-shell #game-snake > .snake-stage { flex: 0 0 auto; display: flex; flex-direction: column; overflow: visible; width: 100%; }
   .games-shell .snake-frame { width: 100%; padding: 0 8px 8px; }
   .games-shell .snake-scoreboard { margin-inline: -8px; padding: 10px; }
-  .games-shell .snake-game__board { width: 100%; height: min(68dvh, 560px); aspect-ratio: auto; object-fit: fill; }
+  .games-shell .snake-game__board { width: 100%; height: auto; aspect-ratio: 14 / 9; }
   .games-shell .tetris-leaderboard,
   .games-shell #game-tetris .tetris-leaderboard,
   .games-shell #game-snake > .game-leaderboard {

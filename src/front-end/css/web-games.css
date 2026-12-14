@@ -204,7 +204,7 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 20 / 13;
+  aspect-ratio: 14 / 9;
   border: 1px solid rgba(57, 189, 248, 0.24);
   background: #0d192a;
   touch-action: none;
@@ -285,7 +285,7 @@
 }
 .snake-stage { min-width: 0; }
 .snake-frame {
-  width: min(780px, 100%, calc(68dvh * 1.5));
+  width: min(640px, 100%, calc(55dvh * 14 / 9));
   max-width: 100%;
   overflow: hidden;
   padding: 0 14px 14px;
@@ -306,6 +306,15 @@
 }
 .snake-scoreboard strong { margin-left: 6px; }
 #snake-start { background: #39bdf8; color: #090e17; }
+#game-snake .arcade-game__actions { gap: 12px; }
+#game-snake .arcade-game__controls { display: grid; grid-template-columns: repeat(3, 62px); grid-template-rows: repeat(3, 62px); gap: 8px; }
+#game-snake [data-direction="up"] { grid-column: 2; grid-row: 1; }
+#game-snake [data-direction="left"] { grid-column: 1; grid-row: 2; }
+#game-snake [data-direction="right"] { grid-column: 3; grid-row: 2; }
+#game-snake [data-direction="down"] { grid-column: 2; grid-row: 3; }
+#game-snake .arcade-game__actions { flex-direction: column; align-items: center; }
+#game-snake .arcade-game__controls button { min-width: 62px; min-height: 62px; font-size: 30px; border-radius: 10px; }
+#game-snake #snake-start { min-width: 130px; min-height: 54px; font-size: 19px; }
 #game-snake button:disabled { opacity: .45; cursor: default; }
 #game-snake [hidden] { display: none !important; }
 .snake-result p { margin: 8px 0 16px; }

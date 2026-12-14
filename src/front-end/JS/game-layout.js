@@ -14,8 +14,9 @@
       const controls = stage.querySelector('.midi-dpad');
       const style = getComputedStyle(stage);
       const controlsHeight = controls.getBoundingClientRect().height;
+      const startHeight = stage.querySelector('.tetris-start-actions')?.getBoundingClientRect().height || 0;
       const available = stage.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom)
-        - (controlsHeight ? controlsHeight + parseFloat(style.gap) : 0);
+        - controlsHeight - startHeight - parseFloat(style.gap) * (startHeight ? 2 : 1);
       if (available > 0) stage.style.setProperty('--tetris-fit-width', Math.floor((available - 14) * 10 / 16) + 'px');
     });
   }
